@@ -10,7 +10,7 @@ import { useCart } from '@/contexts/CartContext';
 const NAV_LINKS_AR = [
   { href: '/', label: 'الرئيسية' },
   { href: '/store', label: 'إصداراتنا' },
-  { href: '/about', label: 'عن دار الرحاب' },
+  { href: '/about', label: 'عن الدار' },
   { href: '/authors', label: 'المؤلفون' },
   { href: '/blog', label: 'الأخبار والمقالات' },
   { href: '/about#contact', label: 'تواصل معنا' },
@@ -53,10 +53,10 @@ export function Navbar() {
       <motion.nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{
-          backgroundColor: isScrolled ? 'rgba(245, 240, 227, 0.94)' : 'rgba(245, 240, 227, 0.88)',
-          backdropFilter: 'blur(16px)',
-          borderBottom: isScrolled ? '1px solid rgba(214, 198, 168, 0.8)' : '1px solid rgba(214, 198, 168, 0.35)',
-          boxShadow: isScrolled ? '0 4px 20px -2px rgba(139, 0, 37, 0.05)' : 'none',
+          backgroundColor: isScrolled ? 'rgba(255, 255, 255, 0.96)' : 'rgba(255, 255, 255, 0.90)',
+          backdropFilter: 'blur(18px)',
+          borderBottom: isScrolled ? '1px solid rgba(212, 155, 26, 0.40)' : '1px solid rgba(220, 230, 247, 0.85)',
+          boxShadow: isScrolled ? '0 8px 30px -6px rgba(15, 43, 107, 0.10)' : 'none',
         }}
         initial={{ y: -70, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
@@ -64,28 +64,31 @@ export function Navbar() {
         dir={isRTL ? 'rtl' : 'ltr'}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-4">
+          <div className="flex items-center justify-between h-20 gap-3">
 
             {/* ── Brand Logo ── */}
             <Link href="/">
               <motion.div
-                className={`flex items-center gap-3 cursor-pointer flex-shrink-0 ${isRTL ? 'flex-row' : ''}`}
+                className="flex items-center gap-3 cursor-pointer flex-shrink-0"
                 whileHover={{ scale: 1.02 }}
                 data-testid="nav-logo"
               >
                 {/* Emblem */}
                 <img
-                  src="/logo.png"
-                  alt="دار الرحاب للنشر والتوزيع"
-                  className="w-11 h-11 rounded-2xl object-cover shadow-sm flex-shrink-0 border border-[#E8D5A3]/60 p-0.5 bg-[#8B0025]"
+                  src="/logo.png?v=5"
+                  alt="دار المشرق العربي للنشر والتوزيع"
+                  className="w-11 h-11 rounded-2xl object-cover shadow-md flex-shrink-0 border-2 border-[#D49B1A]/70 bg-[#0B2154]"
                 />
 
                 {/* Typography */}
                 <div className={`flex flex-col leading-none ${isRTL ? 'text-right' : 'text-left'}`}>
-                  <span className="font-arabic font-extrabold text-xl md:text-2xl text-[#8B0025] tracking-tight">
-                    دار الرحاب
+                  <span
+                    className="font-black text-base sm:text-lg xl:text-xl text-[#0F2B6B] tracking-normal whitespace-nowrap"
+                    style={{ fontFamily: "'Cairo', 'Alexandria', sans-serif" }}
+                  >
+                    {isRTL ? 'دار المشرق العربي' : 'Dar Al-Mashreq Al-Arabi'}
                   </span>
-                  <span className="font-arabic text-[11px] font-bold text-[#E8D5A3] tracking-widest mt-1">
+                  <span className="font-arabic text-[10px] xl:text-[11px] font-bold text-[#C68E17] tracking-wider mt-1 whitespace-nowrap">
                     {isRTL ? 'للنشر والتوزيع' : 'Publishing & Distribution'}
                   </span>
                 </div>
@@ -93,24 +96,24 @@ export function Navbar() {
             </Link>
 
             {/* ── Centered Desktop Navigation Links ── */}
-            <div className="hidden lg:flex items-center gap-1 xl:gap-2 justify-center">
+            <div className="hidden lg:flex items-center gap-0.5 xl:gap-1.5 justify-center">
               {navLinks.map((link) => {
                 const isActive = location === link.href || (link.href !== '/' && location.startsWith(link.href));
                 return (
                   <Link key={link.label} href={link.href}>
                     <motion.span
-                      className={`relative px-4 py-2 text-sm font-semibold cursor-pointer transition-colors duration-200 font-arabic whitespace-nowrap ${
-                        isActive ? 'text-[#8B0025] font-bold' : 'text-[#8B5A65] hover:text-[#8B0025]'
+                      className={`relative px-2.5 xl:px-3.5 py-2 text-xs xl:text-sm font-bold cursor-pointer transition-colors duration-200 font-arabic whitespace-nowrap ${
+                        isActive ? 'text-[#0F2B6B]' : 'text-[#526582] hover:text-[#0F2B6B]'
                       }`}
                       data-testid={`nav-link-${link.label}`}
                     >
                       {link.label}
-                      {/* Active delicate antique-gold underline */}
+                      {/* Active delicate gold underline */}
                       {isActive && (
                         <motion.div
                           layoutId="nav-active-indicator"
-                          className="absolute -bottom-1 left-3 right-3 h-[2px] rounded-full"
-                          style={{ backgroundColor: '#E8D5A3' }}
+                          className="absolute -bottom-1 left-2.5 right-2.5 h-[2.5px] rounded-full"
+                          style={{ backgroundColor: '#D49B1A' }}
                         />
                       )}
                     </motion.span>
@@ -120,27 +123,27 @@ export function Navbar() {
             </div>
 
             {/* ── Left Controls (Actions) ── */}
-            <div className={`flex items-center gap-3 flex-shrink-0 ${isRTL ? 'mr-0' : 'ml-0'}`}>
+            <div className="flex items-center gap-2.5 flex-shrink-0">
 
               {/* Browse CTA Button */}
               <Link href="/store">
                 <motion.span
-                  className="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-bold cursor-pointer font-arabic shadow-sm"
+                  className="hidden md:inline-flex items-center gap-2 px-4 xl:px-5 py-2.5 rounded-full text-xs font-bold cursor-pointer font-arabic shadow-md shadow-[#0F2B6B]/15 border border-[#D49B1A]/40 whitespace-nowrap"
                   style={{
-                    backgroundColor: '#8B0025',
-                    color: '#FFFAF4',
+                    backgroundColor: '#0F2B6B',
+                    color: '#FFFFFF',
                   }}
-                  whileHover={{ backgroundColor: '#6B0020', y: -1, scale: 1.02 }}
+                  whileHover={{ backgroundColor: '#173D8C', y: -1, scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
                 >
-                  <Compass size={14} className="text-[#E8D5A3]" />
+                  <Compass size={14} className="text-[#F5B841]" />
                   <span>{isRTL ? 'تصفح الكتب' : 'Explore Books'}</span>
                 </motion.span>
               </Link>
 
               {/* Shopping Cart Button */}
               <motion.button
-                className="relative w-10 h-10 flex items-center justify-center rounded-full transition-all border border-[#E8C9C9] hover:border-[#E8D5A3] bg-[#FFFAF4] text-[#3D0010]"
+                className="relative w-10 h-10 flex items-center justify-center rounded-full transition-all border border-[#DCE6F7] hover:border-[#D49B1A] bg-[#EFF4FF] text-[#0F2B6B]"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={toggleCart}
@@ -152,8 +155,8 @@ export function Navbar() {
                   <motion.span
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="absolute -top-1 -right-1 w-5 h-5 text-[10px] font-black rounded-full flex items-center justify-center text-[#6B0020] shadow-sm"
-                    style={{ backgroundColor: '#E8D5A3' }}
+                    className="absolute -top-1 -right-1 w-5 h-5 text-[10px] font-black rounded-full flex items-center justify-center text-[#0B2154] shadow-sm"
+                    style={{ backgroundColor: '#F5B841' }}
                   >
                     {totalItems > 9 ? '9+' : totalItems}
                   </motion.span>
@@ -163,7 +166,7 @@ export function Navbar() {
               {/* Language Switcher */}
               <button
                 onClick={toggleLanguage}
-                className="hidden sm:flex text-xs font-bold px-3 py-1.5 rounded-full border border-[#E8C9C9] text-[#8B5A65] hover:text-[#8B0025] hover:border-[#E8D5A3] bg-[#FFFAF4] transition-all"
+                className="hidden sm:flex text-xs font-bold px-3 py-1.5 rounded-full border border-[#DCE6F7] text-[#526582] hover:text-[#0F2B6B] hover:border-[#D49B1A] bg-[#EFF4FF] transition-all"
               >
                 {isRTL ? 'EN' : 'عربي'}
               </button>
@@ -176,11 +179,11 @@ export function Navbar() {
                       e.stopPropagation();
                       setShowUserMenu(!showUserMenu);
                     }}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#E8C9C9] bg-[#FFFAF4] text-[#3D0010] text-xs font-bold hover:border-[#E8D5A3] transition-all"
+                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#DCE6F7] bg-[#EFF4FF] text-[#0F2B6B] text-xs font-bold hover:border-[#D49B1A] transition-all"
                   >
-                    <User size={14} className="text-[#E8D5A3]" />
+                    <User size={14} className="text-[#C68E17]" />
                     <span className="max-w-[70px] sm:max-w-[100px] truncate">{profile.full_name || 'حسابي'}</span>
-                    <ChevronDown size={12} className="text-[#8B5A65]" />
+                    <ChevronDown size={12} className="text-[#526582]" />
                   </button>
 
                   <AnimatePresence>
@@ -189,31 +192,31 @@ export function Navbar() {
                         initial={{ opacity: 0, y: 8, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                        className="absolute left-0 mt-2 w-48 rounded-2xl bg-[#FFFAF4] border border-[#E8C9C9] shadow-xl p-2 z-50 text-right font-arabic"
+                        className="absolute left-0 mt-2 w-48 rounded-2xl bg-white border border-[#DCE6F7] shadow-2xl p-2 z-50 text-right font-arabic"
                       >
                         {isAdmin && (
                           <Link href="/admin">
-                            <span className="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#8B0025] hover:bg-[#F9EDE8] rounded-xl cursor-pointer">
+                            <span className="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#0F2B6B] hover:bg-[#EFF4FF] rounded-xl cursor-pointer">
                               <span>لوحة التحكم</span>
-                              <LayoutDashboard size={14} className="text-[#E8D5A3]" />
+                              <LayoutDashboard size={14} className="text-[#C68E17]" />
                             </span>
                           </Link>
                         )}
                         <Link href="/my-library">
-                          <span className="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#8B0025] hover:bg-[#F9EDE8] rounded-xl cursor-pointer">
+                          <span className="flex items-center justify-between px-3 py-2 text-xs font-bold text-[#0F2B6B] hover:bg-[#EFF4FF] rounded-xl cursor-pointer">
                             <span>{isRTL ? 'مكتبتي الرقمية' : 'My Ebooks'}</span>
-                            <BookOpen size={14} className="text-[#8B0025]" />
+                            <BookOpen size={14} className="text-[#1D4ED8]" />
                           </span>
                         </Link>
                         <Link href="/my-orders">
-                          <span className="block px-3 py-2 text-xs text-[#3D0010] hover:bg-[#F9EDE8] rounded-xl cursor-pointer">
+                          <span className="block px-3 py-2 text-xs text-[#526582] hover:bg-[#EFF4FF] hover:text-[#0F2B6B] rounded-xl cursor-pointer">
                             {isRTL ? 'طلباتي' : 'My Orders'}
                           </span>
                         </Link>
-                        <hr className="my-1 border-[#E8C9C9]/50" />
+                        <hr className="my-1 border-[#DCE6F7]" />
                         <button
                           onClick={() => signOut()}
-                          className="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-red-700 hover:bg-red-50 rounded-xl"
+                          className="w-full flex items-center justify-between px-3 py-2 text-xs font-bold text-red-600 hover:bg-red-50 rounded-xl"
                         >
                           <span>تسجيل الخروج</span>
                           <LogOut size={14} />
@@ -224,8 +227,8 @@ export function Navbar() {
                 </div>
               ) : (
                 <Link href="/auth">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[#E8D5A3]/60 bg-[#FFFAF4] hover:bg-[#F9EDE8] text-xs font-bold text-[#8B0025] cursor-pointer font-arabic transition-all shadow-xs">
-                    <User size={13} className="text-[#E8D5A3]" />
+                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#D49B1A]/60 bg-white hover:bg-[#EFF4FF] text-xs font-bold text-[#0F2B6B] cursor-pointer font-arabic transition-all shadow-xs whitespace-nowrap">
+                    <User size={13} className="text-[#C68E17]" />
                     <span>{isRTL ? 'دخول' : 'Sign In'}</span>
                   </span>
                 </Link>
@@ -234,7 +237,7 @@ export function Navbar() {
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl text-[#8B0025] hover:bg-[#F9EDE8] transition-colors"
+                className="lg:hidden p-2 rounded-xl text-[#0F2B6B] hover:bg-[#EFF4FF] transition-colors"
                 aria-label="Toggle Menu"
               >
                 {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -253,22 +256,22 @@ export function Navbar() {
               animate={{ height: 'auto', opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.3 }}
-              className="lg:hidden bg-[#FFFAF4] border-b border-[#E8C9C9] px-6 py-5 shadow-xl font-arabic max-h-[85vh] overflow-y-auto"
+              className="lg:hidden bg-white border-b border-[#DCE6F7] px-6 py-5 shadow-2xl font-arabic max-h-[85vh] overflow-y-auto"
             >
               <div className="flex flex-col gap-3">
 
                 {/* ── Mobile User / Auth Card at top of Drawer ── */}
                 {profile ? (
-                  <div className="p-4 rounded-2xl bg-[#F9EDE8]/60 border border-[#E8C9C9] mb-1 flex flex-col gap-3">
+                  <div className="p-4 rounded-2xl bg-[#EFF4FF] border border-[#DCE6F7] mb-1 flex flex-col gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-[#8B0025] text-[#E8D5A3] font-bold flex items-center justify-center text-sm shadow-sm border border-[#E8D5A3]/40 flex-shrink-0">
+                      <div className="w-10 h-10 rounded-full bg-[#0F2B6B] text-[#F5B841] font-bold flex items-center justify-center text-sm shadow-sm border border-[#D49B1A]/50 flex-shrink-0">
                         {(profile.full_name || profile.email || 'U')[0].toUpperCase()}
                       </div>
                       <div className="flex-1 min-w-0 text-right">
-                        <p className="font-bold text-sm text-[#8B0025] truncate">
+                        <p className="font-bold text-sm text-[#0F2B6B] truncate">
                           {profile.full_name || (isRTL ? 'مرحباً بك' : 'Welcome')}
                         </p>
-                        <p className="text-xs text-[#8B5A65] truncate">{profile.email}</p>
+                        <p className="text-xs text-[#526582] truncate">{profile.email}</p>
                       </div>
                     </div>
 
@@ -277,9 +280,9 @@ export function Navbar() {
                         <Link href="/admin">
                           <span
                             onClick={() => setIsMobileMenuOpen(false)}
-                            className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-[#8B0025] text-[#FFFAF4] cursor-pointer"
+                            className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-[#0F2B6B] text-white cursor-pointer"
                           >
-                            <LayoutDashboard size={14} className="text-[#E8D5A3]" />
+                            <LayoutDashboard size={14} className="text-[#F5B841]" />
                             <span>{isRTL ? 'لوحة التحكم' : 'Admin'}</span>
                           </span>
                         </Link>
@@ -287,18 +290,18 @@ export function Navbar() {
                       <Link href="/my-library" className={isAdmin ? '' : 'col-span-2'}>
                         <span
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-[#8B0025]/10 text-[#8B0025] border border-[#8B0025]/25 hover:bg-[#F9EDE8] cursor-pointer"
+                          className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-white text-[#0F2B6B] border border-[#DCE6F7] hover:border-[#D49B1A] cursor-pointer"
                         >
-                          <BookOpen size={14} className="text-[#8B0025]" />
+                          <BookOpen size={14} className="text-[#1D4ED8]" />
                           <span>{isRTL ? 'مكتبتي الرقمية' : 'My Ebooks'}</span>
                         </span>
                       </Link>
                       <Link href="/my-orders" className="col-span-2">
                         <span
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-[#FFFAF4] text-[#8B0025] border border-[#E8C9C9] hover:bg-[#F9EDE8] cursor-pointer"
+                          className="flex items-center justify-center gap-2 py-2 px-3 rounded-xl text-xs font-bold bg-white text-[#0F2B6B] border border-[#DCE6F7] hover:border-[#D49B1A] cursor-pointer"
                         >
-                          <User size={14} className="text-[#E8D5A3]" />
+                          <User size={14} className="text-[#C68E17]" />
                           <span>{isRTL ? 'طلباتي' : 'My Orders'}</span>
                         </span>
                       </Link>
@@ -309,31 +312,31 @@ export function Navbar() {
                         signOut();
                         setIsMobileMenuOpen(false);
                       }}
-                      className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold text-red-700 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
+                      className="w-full flex items-center justify-center gap-2 py-2 rounded-xl text-xs font-bold text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors"
                     >
                       <LogOut size={14} />
                       <span>{isRTL ? 'تسجيل الخروج' : 'Sign Out'}</span>
                     </button>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-2xl bg-[#F9EDE8]/60 border border-[#E8C9C9] mb-1 flex flex-col gap-2.5">
-                    <p className="text-xs text-[#8B5A65] text-center font-medium">
+                  <div className="p-4 rounded-2xl bg-[#EFF4FF] border border-[#DCE6F7] mb-1 flex flex-col gap-2.5">
+                    <p className="text-xs text-[#526582] text-center font-medium">
                       {isRTL ? 'سجّل الدخول للوصول إلى طلباتك وإصداراتك' : 'Sign in to access your orders and library'}
                     </p>
                     <div className="grid grid-cols-2 gap-2">
                       <Link href="/auth">
                         <span
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full text-xs font-bold bg-[#8B0025] text-[#FFFAF4] shadow-sm hover:bg-[#6B0020] cursor-pointer"
+                          className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-full text-xs font-bold bg-[#0F2B6B] text-white shadow-sm hover:bg-[#173D8C] cursor-pointer"
                         >
-                          <User size={13} className="text-[#E8D5A3]" />
+                          <User size={13} className="text-[#F5B841]" />
                           <span>{isRTL ? 'تسجيل الدخول' : 'Sign In'}</span>
                         </span>
                       </Link>
                       <Link href="/auth">
                         <span
                           onClick={() => setIsMobileMenuOpen(false)}
-                          className="flex items-center justify-center py-2.5 px-3 rounded-full text-xs font-bold bg-[#FFFAF4] text-[#8B0025] border border-[#E8D5A3]/70 hover:bg-[#F9EDE8] cursor-pointer"
+                          className="flex items-center justify-center py-2.5 px-3 rounded-full text-xs font-bold bg-white text-[#0F2B6B] border border-[#D49B1A]/70 hover:bg-[#F8FAFF] cursor-pointer"
                         >
                           <span>{isRTL ? 'إنشاء حساب' : 'Register'}</span>
                         </span>
@@ -347,8 +350,8 @@ export function Navbar() {
                   <Link key={link.label} href={link.href}>
                     <span
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className={`block py-2.5 text-base font-semibold border-b border-[#E8C9C9]/40 ${
-                        location === link.href ? 'text-[#8B0025] font-bold' : 'text-[#8B5A65]'
+                      className={`block py-2.5 text-base font-bold border-b border-[#DCE6F7] ${
+                        location === link.href ? 'text-[#0F2B6B]' : 'text-[#526582]'
                       }`}
                     >
                       {link.label}
@@ -360,9 +363,9 @@ export function Navbar() {
                   <Link href="/store">
                     <span
                       onClick={() => setIsMobileMenuOpen(false)}
-                      className="w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-bold bg-[#8B0025] text-[#FFFAF4]"
+                      className="w-full flex items-center justify-center gap-2 py-3 rounded-full text-sm font-bold bg-[#0F2B6B] text-white"
                     >
-                      <Compass size={16} className="text-[#E8D5A3]" />
+                      <Compass size={16} className="text-[#F5B841]" />
                       <span>{isRTL ? 'تصفح جميع الكتب' : 'Explore Books'}</span>
                     </span>
                   </Link>
@@ -371,7 +374,7 @@ export function Navbar() {
                       toggleLanguage();
                       setIsMobileMenuOpen(false);
                     }}
-                    className="w-full py-2.5 rounded-full border border-[#E8C9C9] text-sm font-bold text-[#8B5A65]"
+                    className="w-full py-2.5 rounded-full border border-[#DCE6F7] text-sm font-bold text-[#0F2B6B] bg-[#EFF4FF]"
                   >
                     {isRTL ? 'English Version' : 'النسخة العربية'}
                   </button>

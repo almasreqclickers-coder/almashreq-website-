@@ -1,11 +1,11 @@
 {
-  "name": "دار الرحاب للنشر والتوزيع",
-  "short_name": "دار الرحاب",
-  "description": "نمنح الكلمات بيتاً، والأفكار طريقاً إلى القارئ.",
+  "name": "دار المشرق العربي للنشر والتوزيع",
+  "short_name": "دار المشرق العربي",
+  "description": "بوابة إلى عوالم الحكايات السحرية والأدب العربي الرفيع.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#FDF8F0",
-  "theme_color": "#8B0025",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0F2B6B",
   "lang": "ar",
   "dir": "rtl",
   "icons": [

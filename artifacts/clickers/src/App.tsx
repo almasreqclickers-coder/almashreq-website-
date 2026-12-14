@@ -149,7 +149,7 @@ function AppRoutes() {
 
   if (location.startsWith("/reader/")) {
     return (
-      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#FDF8F0]"><div className="w-8 h-8 rounded-full border-4 border-[#8B0025] border-t-transparent animate-spin" /></div>}>
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-[#F8FAFF]"><div className="w-8 h-8 rounded-full border-4 border-[#0F2B6B] border-t-[#F5B841] animate-spin" /></div>}>
         <Switch>
           <Route path="/reader/:id" component={ReaderPage} />
         </Switch>

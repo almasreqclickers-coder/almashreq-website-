@@ -31,10 +31,10 @@ const THEME_STYLES: Record<ReaderTheme, { bg: string; surface: string; text: str
   light: {
     bg: '#FDF8F0',
     surface: '#FFFAF4',
-    text: '#2A1215',
-    muted: '#8B5A65',
-    border: '#E8C9C9',
-    accent: '#8B0025',
+    text: '#1E293B',
+    muted: '#64748B',
+    border: '#CBD5E1',
+    accent: '#1D4ED8',
   },
   sepia: {
     bg: '#F4E8D1',
@@ -42,15 +42,15 @@ const THEME_STYLES: Record<ReaderTheme, { bg: string; surface: string; text: str
     text: '#3D2314',
     muted: '#7E5E49',
     border: '#DFCBB0',
-    accent: '#7A162B',
+    accent: '#B45309',
   },
   dark: {
-    bg: '#14090C',
-    surface: '#1F0E13',
-    text: '#F2E6D8',
-    muted: '#B59B9F',
-    border: '#3B1C24',
-    accent: '#E8D5A3',
+    bg: '#091B48',
+    surface: '#0F2B6B',
+    text: '#FFFFFF',
+    muted: '#C7D4EC',
+    border: '#1E3A8A',
+    accent: '#F5B841',
   },
 };
 
@@ -449,7 +449,7 @@ export function ReaderPage() {
       const ctrlOrMeta = e.ctrlKey || e.metaKey;
       if (ctrlOrMeta && ['c', 'x', 'a', 's', 'p', 'u'].includes(e.key.toLowerCase())) {
         e.preventDefault();
-        setSecurityNotice(isRTL ? 'النسخ والطباعة معطلان لحماية حقوق المؤلف ودار الرحاب.' : 'Copying & printing are disabled to protect author copyright.');
+        setSecurityNotice(isRTL ? 'النسخ والطباعة معطلان لحماية حقوق المؤلف ودار المشرق العربي.' : 'Copying & printing are disabled to protect author copyright.');
         setTimeout(() => setSecurityNotice(null), 2600);
         return;
       }
@@ -505,8 +505,8 @@ export function ReaderPage() {
 
   if (authLoading || loadingDoc) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#FDF8F0] font-arabic text-[#8B0025]">
-        <div className="w-12 h-12 rounded-full border-4 border-[#E8C9C9] border-t-[#8B0025] animate-spin" />
+      <div className="min-h-screen flex flex-col items-center justify-center gap-4 bg-[#F8FAFF] font-arabic text-[#0F2B6B]">
+        <div className="w-12 h-12 rounded-full border-4 border-[#DCE6F7] border-t-[#0F2B6B] animate-spin" />
         <p className="text-sm font-bold">{isRTL ? 'جاري التحقق من ترخيص القراءة وتحضير الصفحات...' : 'Verifying access & preparing pages...'}</p>
       </div>
     );
@@ -514,15 +514,15 @@ export function ReaderPage() {
 
   if (accessError === 'auth') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FDF8F0] p-6 font-arabic">
-        <div className="max-w-md w-full bg-[#FFFAF4] border border-[#E8C9C9] rounded-3xl p-8 text-center shadow-xl">
-          <Lock size={48} className="mx-auto mb-4 text-[#8B0025]" />
-          <h1 className="text-2xl font-black text-[#8B0025] mb-2">{isRTL ? 'تسجيل الدخول مطلوب' : 'Authentication Required'}</h1>
-          <p className="text-sm text-[#8B5A65] mb-6">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFF] p-6 font-arabic">
+        <div className="max-w-md w-full bg-white border border-[#DCE6F7] rounded-3xl p-8 text-center shadow-2xl">
+          <Lock size={48} className="mx-auto mb-4 text-[#D49B1A]" />
+          <h1 className="text-2xl font-black text-[#0F2B6B] mb-2">{isRTL ? 'تسجيل الدخول مطلوب' : 'Authentication Required'}</h1>
+          <p className="text-sm text-[#526582] mb-6">
             {isRTL ? 'يرجى تسجيل الدخول بحسابك لقراءة الكتب الإلكترونية المملوكة لك.' : 'Please sign in to read your purchased ebooks.'}
           </p>
           <Link href="/auth">
-            <button className="w-full py-3.5 rounded-full bg-[#8B0025] text-[#FFFAF4] font-bold text-sm hover:bg-[#6B0020]">
+            <button className="w-full py-3.5 rounded-full bg-[#0F2B6B] text-white font-bold text-sm hover:bg-[#173D8C]">
               {isRTL ? 'تسجيل الدخول' : 'Sign In'}
             </button>
           </Link>
@@ -533,29 +533,29 @@ export function ReaderPage() {
 
   if (accessError === 'forbidden' || accessError === 'not_found') {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#FDF8F0] p-6 font-arabic">
-        <div className="max-w-md w-full bg-[#FFFAF4] border border-[#E8C9C9] rounded-3xl p-8 text-center shadow-xl">
-          <ShieldAlert size={48} className="mx-auto mb-4 text-[#8B0025]" />
-          <h1 className="text-2xl font-black text-[#8B0025] mb-2">
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFF] p-6 font-arabic">
+        <div className="max-w-md w-full bg-white border border-[#DCE6F7] rounded-3xl p-8 text-center shadow-2xl">
+          <ShieldAlert size={48} className="mx-auto mb-4 text-[#D49B1A]" />
+          <h1 className="text-2xl font-black text-[#0F2B6B] mb-2">
             {accessError === 'forbidden'
               ? (isRTL ? 'المحتوى متاح للمشترين فقط' : 'Purchase Required')
               : (isRTL ? 'الكتاب غير متاح حالياً' : 'Ebook Unavailable')}
           </h1>
-          <p className="text-sm text-[#8B5A65] mb-6 leading-relaxed">
+          <p className="text-sm text-[#526582] mb-6 leading-relaxed">
             {accessError === 'forbidden'
-              ? (isRTL ? 'للوصول إلى قراءة هذا الكتاب الإلكتروني، يرجى شراء النسخة الرقمية أولاً.' : 'Purchase the digital ebook edition to unlock full access inside Dar Al-Rehab Reader.')
+              ? (isRTL ? 'للوصول إلى قراءة هذا الكتاب الإلكتروني، يرجى شراء النسخة الرقمية أولاً.' : 'Purchase the digital ebook edition to unlock full access inside Dar Al-Mashreq Al-Arabi Reader.')
               : (isRTL ? 'لم نتمكن من العثور على هذا الكتاب الإلكتروني أو لم يتم نشره بعد.' : 'This ebook edition could not be found or is not yet published.')}
           </p>
           <div className="flex flex-col gap-3">
             {bookId && (
               <Link href={`/book/${bookId}`}>
-                <button className="w-full py-3.5 rounded-full bg-[#8B0025] text-[#FFFAF4] font-bold text-sm hover:bg-[#6B0020]">
+                <button className="w-full py-3.5 rounded-full bg-[#0F2B6B] text-white font-bold text-sm hover:bg-[#173D8C]">
                   {isRTL ? 'الانتقال إلى صفحة الكتاب والشراء' : 'View Book & Purchase Ebook'}
                 </button>
               </Link>
             )}
             <Link href="/my-library">
-              <button className="w-full py-3 rounded-full bg-[#F9EDE8] text-[#8B0025] font-bold text-sm border border-[#E8C9C9]">
+              <button className="w-full py-3 rounded-full bg-[#EFF4FF] text-[#0F2B6B] font-bold text-sm border border-[#DCE6F7]">
                 {isRTL ? 'العودة إلى مكتبتي الرقمية' : 'Back to My Library'}
               </button>
             </Link>
@@ -581,7 +581,7 @@ export function ReaderPage() {
     <>
       <div className="protected-print-notice hidden min-h-screen items-center justify-center p-12 text-center font-arabic">
         <div>
-          <h1 className="text-2xl font-bold mb-2">دار الرحاب للنشر والتوزيع</h1>
+          <h1 className="text-2xl font-bold mb-2">دار المشرق العربي للنشر والتوزيع</h1>
           <p>طباعة هذا المحتوى غير مصرح بها بموجب حقوق الملكية الفكرية.</p>
         </div>
       </div>
@@ -631,7 +631,7 @@ export function ReaderPage() {
                 <p className="text-xs truncate font-arabic" style={{ color: th.muted }}>
                   {pages.length > 0
                     ? (isRTL ? `صفحة ${currentPageIndex + 1} من ${totalPages} • ${progressPercent}%` : `Page ${currentPageIndex + 1} of ${totalPages} • ${progressPercent}%`)
-                    : (isRTL ? 'دار الرحاب' : 'Dar Al-Rehab')}
+                    : (isRTL ? 'دار المشرق العربي' : 'Dar Al-Mashreq Al-Arabi')}
                 </p>
               </div>
             </div>
@@ -715,7 +715,7 @@ export function ReaderPage() {
                 <button
                   type="submit"
                   className="px-4 py-2 rounded-xl text-xs font-black"
-                  style={{ backgroundColor: th.accent, color: prefs.theme === 'dark' ? '#14090C' : '#FFFAF4' }}
+                  style={{ backgroundColor: th.accent, color: prefs.theme === 'dark' ? '#091B48' : '#FFFAF4' }}
                 >
                   {isRTL ? 'انتقال' : 'Go'}
                 </button>
@@ -726,7 +726,7 @@ export function ReaderPage() {
                 max={Math.max(0, totalPages - 1)}
                 value={currentPageIndex}
                 onChange={(e) => goToPage(Number(e.target.value))}
-                className="w-full accent-[#8B0025]"
+                className="w-full accent-[#F5B841]"
               />
             </motion.div>
           )}
@@ -740,9 +740,9 @@ export function ReaderPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -12 }}
               className="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full shadow-xl text-xs font-bold font-arabic flex items-center gap-2"
-              style={{ backgroundColor: '#8B0025', color: '#FFFAF4', border: '1px solid #E8D5A3' }}
+              style={{ backgroundColor: '#0F2B6B', color: '#FFFFFF', border: '1px solid #F5B841' }}
             >
-              <Lock size={14} className="text-[#E8D5A3]" />
+              <Lock size={14} className="text-[#F5B841]" />
               <span>{securityNotice}</span>
             </motion.div>
           )}
@@ -788,8 +788,8 @@ export function ReaderPage() {
           {privacyVeil && (
             <div className="fixed inset-0 z-50 backdrop-blur-2xl bg-black/70 flex items-center justify-center text-white font-arabic p-6 text-center">
               <div>
-                <Lock size={40} className="mx-auto mb-3 text-[#E8D5A3]" />
-                <p className="font-bold text-lg">محتوى رقمي محمي — دار الرحاب للنشر والتوزيع</p>
+                <Lock size={40} className="mx-auto mb-3 text-[#F5B841]" />
+                <p className="font-bold text-lg">محتوى رقمي محمي — دار المشرق العربي للنشر والتوزيع</p>
               </div>
             </div>
           )}
@@ -914,7 +914,7 @@ export function ReaderPage() {
                   disabled={currentPageIndex >= totalPages - 1}
                   data-testid="reader-next-page"
                   className="flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-bold transition-all disabled:opacity-30 font-arabic"
-                  style={{ backgroundColor: th.accent, color: prefs.theme === 'dark' ? '#14090C' : '#FFFAF4' }}
+                  style={{ backgroundColor: th.accent, color: prefs.theme === 'dark' ? '#091B48' : '#FFFAF4' }}
                 >
                   <span>{effectiveDirection === 'rtl' ? 'الصفحة التالية' : 'Next Page'}</span>
                   {effectiveDirection === 'rtl' ? <ChevronLeft size={16} /> : <ChevronRight size={16} />}
@@ -1015,7 +1015,7 @@ export function ReaderPage() {
                         max="30"
                         value={prefs.font_size}
                         onChange={(e) => updatePrefs({ font_size: Number(e.target.value) })}
-                        className="flex-1 accent-[#8B0025]"
+                        className="flex-1 accent-[#F5B841]"
                       />
                       <button
                         onClick={() => updatePrefs({ font_size: Math.min(30, prefs.font_size + 1) })}
@@ -1040,7 +1040,7 @@ export function ReaderPage() {
                       step="0.05"
                       value={prefs.line_height}
                       onChange={(e) => updatePrefs({ line_height: Number(e.target.value) })}
-                      className="w-full accent-[#8B0025]"
+                      className="w-full accent-[#F5B841]"
                     />
                   </div>
 

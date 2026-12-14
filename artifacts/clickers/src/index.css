@@ -40,17 +40,17 @@
   --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-border: var(--destructive-border);
 
-  /* Dar Al-Rehab Editorial Brand Colors */
-  --color-crimson: #8B0025;
-  --color-crimson-dark: #6B0020;
-  --color-gold: #E8D5A3;
-  --color-bronze: #F0E6C8;
-  --color-stone: #E8C9C9;
-  --color-ivory: #FDF8F0;
-  --color-beige: #F9EDE8;
-  --color-cream: #FFFAF4;
-  --color-text-main: #3D0010;
-  --color-text-muted: #8B5A65;
+  /* Dar Al-Mashreq Al-Arabi White, Royal Blue & Gold Colors */
+  --color-crimson: #0F2B6B;
+  --color-crimson-dark: #0A1D4D;
+  --color-gold: #D49B1A;
+  --color-bronze: #B8820E;
+  --color-stone: #DCE6F7;
+  --color-ivory: #FFFFFF;
+  --color-beige: #EFF4FF;
+  --color-cream: #FFFFFF;
+  --color-text-main: #0F2B6B;
+  --color-text-muted: #526582;
 
   --font-sans: var(--app-font-sans);
   --font-serif: var(--app-font-serif);
@@ -65,61 +65,61 @@
 }
 
 :root {
-  --button-outline: rgba(139, 0, 37, 0.15);
-  --badge-outline: rgba(139, 0, 37, 0.25);
-  --elevate-1: rgba(232, 213, 163, 0.08);
-  --elevate-2: rgba(139, 0, 37, 0.06);
+  --button-outline: rgba(15, 43, 107, 0.16);
+  --badge-outline: rgba(212, 155, 26, 0.35);
+  --elevate-1: rgba(245, 184, 65, 0.10);
+  --elevate-2: rgba(15, 43, 107, 0.06);
 
-  /* Dar Al-Rehab Crimson Luxury Palette */
-  --background: #FDF8F0;          /* Warm ivory */
-  --foreground: #3D0010;          /* Deep botanical green text */
+  /* Dar Al-Mashreq Al-Arabi — Crisp White, Royal Blue & Gold Palette */
+  --background: #F8FAFF;          /* Luminous porcelain white */
+  --foreground: #0F2B6B;          /* Royal sapphire ink */
 
-  --border: #E8C9C9;              /* Warm stone border */
-  --input: #E8C9C9;               /* Warm stone */
-  --ring: #E8D5A3;                /* Antique Gold */
+  --border: #DCE6F7;              /* Soft ice-blue border */
+  --input: #DCE6F7;
+  --ring: #D49B1A;                /* Editorial gold ring */
 
-  --card: #FFFAF4;                /* Warm cream surface */
-  --card-foreground: #3D0010;
-  --card-border: #E8C9C9;
+  --card: #FFFFFF;                /* Crisp white surface */
+  --card-foreground: #0F2B6B;
+  --card-border: #DCE6F7;
 
-  --sidebar: #F9EDE8;
-  --sidebar-foreground: #3D0010;
-  --sidebar-border: #E8C9C9;
-  --sidebar-primary: #8B0025;
-  --sidebar-primary-foreground: #FFFAF4;
-  --sidebar-accent: #E8D5A3;
-  --sidebar-accent-foreground: #6B0020;
-  --sidebar-ring: #E8D5A3;
+  --sidebar: #0B2154;
+  --sidebar-foreground: #FFFFFF;
+  --sidebar-border: rgba(245, 184, 65, 0.25);
+  --sidebar-primary: #F5B841;
+  --sidebar-primary-foreground: #0B2154;
+  --sidebar-accent: #173D8C;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-ring: #F5B841;
 
-  --popover: #FFFAF4;
-  --popover-foreground: #3D0010;
-  --popover-border: #E8C9C9;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F2B6B;
+  --popover-border: #DCE6F7;
 
-  --primary: #8B0025;             /* Deep crimson Green */
-  --primary-foreground: #FFFAF4;  /* White/Cream */
+  --primary: #0F2B6B;             /* Royal sapphire blue */
+  --primary-foreground: #FFFFFF;
 
-  --secondary: #F9EDE8;           /* Creamy beige / sand */
-  --secondary-foreground: #3D0010;
+  --secondary: #EFF4FF;           /* Soft ice-blue surface */
+  --secondary-foreground: #0F2B6B;
 
-  --muted: #F9EDE8;
-  --muted-foreground: #8B5A65;    /* Soft warm secondary text */
+  --muted: #EFF4FF;
+  --muted-foreground: #526582;    /* Clean slate-blue secondary text */
 
-  --accent: #E8D5A3;              /* Antique Gold */
-  --accent-foreground: #6B0020;
+  --accent: #D49B1A;              /* Rich editorial gold */
+  --accent-foreground: #FFFFFF;
 
-  --destructive: #A33B32;
-  --destructive-foreground: #FFFAF4;
+  --destructive: #C53030;
+  --destructive-foreground: #FFFFFF;
 
   --radius: 0.85rem;
 
   --app-font-sans: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
-  --app-font-serif: 'Cinzel', 'Alexandria', serif;
+  --app-font-serif: 'Cinzel', 'Amiri', 'Cairo', serif;
   --app-font-mono: Menlo, monospace;
-  --app-font-cinematic: 'Cinzel', 'Alexandria', serif;
-  --app-font-arabic: 'Alexandria', 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+  --app-font-cinematic: 'Cinzel', 'Cairo', serif;
+  --app-font-arabic: 'Cairo', 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
 
-  --shadow-editorial: 0 10px 30px -8px rgba(139, 0, 37, 0.08), 0 4px 12px -2px rgba(232, 213, 163, 0.08);
-  --shadow-lg-editorial: 0 20px 45px -12px rgba(139, 0, 37, 0.12), 0 8px 18px -4px rgba(232, 213, 163, 0.12);
+  --shadow-editorial: 0 10px 30px -8px rgba(15, 43, 107, 0.08), 0 4px 12px -2px rgba(212, 155, 26, 0.10);
+  --shadow-lg-editorial: 0 20px 45px -12px rgba(15, 43, 107, 0.12), 0 8px 18px -4px rgba(212, 155, 26, 0.14);
 
   --primary-border: var(--primary);
   --secondary-border: var(--secondary);
@@ -129,7 +129,7 @@
 }
 
 .dark {
-  /* Retain the luminous warm ivory editorial identity across all modes */
+  /* Retain the luminous White, Royal Blue & Gold identity */
 }
 
 @layer base {
@@ -141,17 +141,19 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: #FDF8F0;
+    background-color: #F8FAFF;
   }
 
   body {
-    background-color: #FDF8F0;
-    /* Subtle natural sunlight and paper grain warmth */
-    background-image: 
-      radial-gradient(at 10% 10%, rgba(232, 213, 163, 0.12) 0px, transparent 60%),
-      radial-gradient(at 90% 90%, rgba(139, 0, 37, 0.05) 0px, transparent 60%);
+    background-color: #F8FAFF;
+    background-image:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(245, 248, 255, 0.90) 50%, rgba(238, 244, 255, 0.93) 100%),
+      url('/كتاب%20العوالم%20السحرية%20المتلألئة.png');
+    background-size: cover;
+    background-position: center center;
     background-attachment: fixed;
-    color: #3D0010;
+    background-repeat: no-repeat;
+    color: #1E293B;
     font-family: var(--app-font-arabic);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -159,8 +161,8 @@
   }
 
   ::selection {
-    background: rgba(232, 213, 163, 0.3);
-    color: #6B0020;
+    background: rgba(245, 184, 65, 0.30);
+    color: #0F2B6B;
   }
 
   [lang="ar"], [dir="rtl"] body {
@@ -168,8 +170,8 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
-    color: #3D0010;
+    font-family: 'Cairo', 'Alexandria', 'IBM Plex Sans Arabic', sans-serif;
+    color: #0F2B6B;
   }
 }
 
@@ -187,75 +189,76 @@
   }
 
   .text-crimson {
-    color: #8B0025;
+    color: #0F2B6B;
   }
 
   .bg-crimson {
-    background-color: #8B0025;
+    background-color: #0F2B6B;
   }
 
   .border-crimson {
-    border-color: #8B0025;
+    border-color: #0F2B6B;
   }
 
   .text-gold {
-    color: #E8D5A3;
+    color: #C68E17;
   }
 
   .bg-gold {
-    background-color: #E8D5A3;
+    background-color: #F5B841;
   }
 
   .border-gold {
-    border-color: #E8D5A3;
+    border-color: #D49B1A;
   }
 
   .editorial-card {
-    background-color: #FFFAF4;
-    border: 1px solid #E8C9C9;
-    box-shadow: 0 10px 30px -8px rgba(139, 0, 37, 0.08);
+    background-color: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(16px);
+    border: 1px solid #DCE6F7;
+    box-shadow: 0 10px 30px -8px rgba(15, 43, 107, 0.08);
   }
 
   .editorial-shadow {
-    box-shadow: 0 12px 36px -8px rgba(139, 0, 37, 0.09), 0 4px 12px -2px rgba(232, 213, 163, 0.12);
+    box-shadow: 0 12px 36px -8px rgba(15, 43, 107, 0.10), 0 4px 12px -2px rgba(212, 155, 26, 0.12);
   }
 
   .editorial-pill {
-    background-color: #8B0025;
-    color: #FFFAF4;
+    background: linear-gradient(135deg, #0F2B6B 0%, #173D8C 100%);
+    color: #FFFFFF;
     border-radius: 9999px;
     transition: all 0.3s ease;
   }
 
   .editorial-pill:hover {
-    background-color: #6B0020;
-    box-shadow: 0 8px 20px -4px rgba(139, 0, 37, 0.25);
+    background: linear-gradient(135deg, #173D8C 0%, #1D4ED8 100%);
+    box-shadow: 0 8px 24px -4px rgba(15, 43, 107, 0.28);
     transform: translateY(-2px);
   }
 
   .editorial-pill-outline {
-    background-color: transparent;
-    color: #8B0025;
-    border: 1px solid #E8D5A3;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #0F2B6B;
+    border: 1px solid #D49B1A;
     border-radius: 9999px;
     transition: all 0.3s ease;
   }
 
   .editorial-pill-outline:hover {
-    background-color: rgba(232, 213, 163, 0.18);
-    border-color: #8B0025;
+    background-color: #EFF4FF;
+    border-color: #0F2B6B;
     transform: translateY(-2px);
   }
 
   .glass-card {
-    background: rgba(255, 250, 244, 0.88);
-    backdrop-filter: blur(16px);
-    border: 1px solid rgba(232, 201, 201, 0.6);
-    box-shadow: 0 8px 30px -6px rgba(139, 0, 37, 0.07);
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(220, 230, 247, 0.9);
+    box-shadow: 0 10px 30px -6px rgba(15, 43, 107, 0.08);
   }
 
   .botanical-ornament {
-    background-image: radial-gradient(circle at center, rgba(232, 213, 163, 0.20) 0%, transparent 70%);
+    background-image: radial-gradient(circle at center, rgba(245, 184, 65, 0.16) 0%, transparent 70%);
   }
 }
 
@@ -313,9 +316,9 @@ body {
 ══════════════════════════════════════════════════ */
 #hero-section {
   background-repeat: no-repeat !important;
-  background-color: #FDF8F0 !important;
-  background-size: 100% auto !important;
-  background-position: center 5rem !important;
+  background-color: transparent !important;
+  background-size: cover !important;
+  background-position: center center !important;
 }
 
 @media (min-width: 1024px) {

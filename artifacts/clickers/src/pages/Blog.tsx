@@ -10,8 +10,8 @@ export default function Blog() {
 
   if (isLoading) {
     return (
-      <div className="min-h-screen flex items-center justify-center" style={{ background: '#FDF8F0' }}>
-        <div className="w-12 h-12 border-4 rounded-full animate-spin" style={{ borderColor: '#E8C9C9', borderTopColor: '#8B0025' }} />
+      <div className="min-h-screen flex items-center justify-center bg-transparent">
+        <div className="w-12 h-12 border-4 rounded-full animate-spin" style={{ borderColor: '#DCE6F7', borderTopColor: '#0F2B6B' }} />
       </div>
     );
   }
@@ -22,12 +22,12 @@ export default function Blog() {
 
   if (blogPosts.length === 0) {
     return (
-      <div className="min-h-screen pt-32 pb-32" style={{ background: '#FDF8F0' }}>
+      <div className="min-h-screen pt-32 pb-32 bg-transparent">
         <div className="max-w-7xl mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4 font-arabic" style={{ color: '#8B0025' }}>
+          <h2 className="text-3xl font-bold mb-4 font-arabic" style={{ color: '#0F2B6B' }}>
             {isRTL ? 'لا توجد مقالات حالياً' : 'No posts yet'}
           </h2>
-          <p style={{ color: '#8B5A65' }}>
+          <p style={{ color: '#526582' }}>
             {isRTL ? 'عد إلينا قريباً لمتابعة أحدث أخبار الدار.' : 'Check back soon for the latest literary insights.'}
           </p>
         </div>
@@ -36,7 +36,7 @@ export default function Blog() {
   }
 
   return (
-    <div className="min-h-screen pt-32 pb-32" style={{ background: '#FDF8F0' }}>
+    <div className="min-h-screen pt-32 pb-32 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Editorial Header */}
@@ -47,16 +47,16 @@ export default function Blog() {
           className="text-center mb-24"
         >
           <div className="inline-flex items-center gap-4 mb-6">
-            <div className="h-px w-10" style={{ background: '#E8D5A3' }} />
-            <span className="font-bold uppercase tracking-[0.4em] text-xs font-arabic" style={{ color: '#E8D5A3' }}>
+            <div className="h-px w-10" style={{ background: '#F5B841' }} />
+            <span className="font-bold uppercase tracking-[0.4em] text-xs font-arabic" style={{ color: '#F5B841' }}>
               {isRTL ? 'مدونة الدار' : 'Editorial Journal'}
             </span>
-            <div className="h-px w-10" style={{ background: '#E8D5A3' }} />
+            <div className="h-px w-10" style={{ background: '#F5B841' }} />
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-8 font-arabic" style={{ color: '#8B0025' }}>
+          <h1 className="text-5xl md:text-7xl font-black mb-8 font-arabic" style={{ color: '#0F2B6B' }}>
             {t.nav.blog}
           </h1>
-          <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-arabic" style={{ color: '#8B5A65' }}>
+          <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-arabic" style={{ color: '#526582' }}>
             {isRTL
               ? 'رحلة بين الكلمات، وفصول من المعرفة بانتظارك.'
               : 'A journey between words, and chapters of knowledge awaiting you.'}
@@ -71,10 +71,11 @@ export default function Blog() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-              className="relative rounded-[3rem] overflow-hidden mb-32 group cursor-pointer"
+              className="relative rounded-[3rem] overflow-hidden mb-32 group cursor-pointer backdrop-blur-xl"
               style={{
-                background: '#6B0020',
-                boxShadow: '0 40px 80px -20px rgba(25,58,40,0.35)'
+                background: 'rgba(255, 255, 255, 0.96)',
+                border: '1px solid #DCE6F7',
+                boxShadow: '0 24px 60px -15px rgba(15, 43, 107, 0.14)'
               }}
             >
               <div className="grid grid-cols-1 lg:grid-cols-2">
@@ -84,31 +85,31 @@ export default function Blog() {
                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                     alt=""
                   />
-                  <div className="absolute inset-0 opacity-20 group-hover:opacity-0 transition-opacity duration-700" style={{ background: '#6B0020' }} />
+                  <div className="absolute inset-0 opacity-20 group-hover:opacity-0 transition-opacity duration-700" style={{ background: '#0F2B6B' }} />
                 </div>
                 <div className="p-12 md:p-20 flex flex-col justify-center">
-                  <span className="font-bold tracking-wider text-xs uppercase mb-6 block font-arabic" style={{ color: '#E8D5A3' }}>
+                  <span className="font-bold tracking-wider text-xs uppercase mb-6 block font-arabic" style={{ color: '#F5B841' }}>
                     {isRTL ? 'القصة المميزة' : 'Featured Story'}
                   </span>
-                  <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-[1.2] font-arabic group-hover:opacity-80 transition-opacity" style={{ color: '#FFFAF4' }}>
+                  <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-[1.2] font-arabic group-hover:opacity-80 transition-opacity" style={{ color: '#0F2B6B' }}>
                     {language === 'ar' ? featuredPost.title_ar : featuredPost.title_en}
                   </h2>
-                  <p className="text-lg mb-12 line-clamp-3 leading-relaxed font-arabic" style={{ color: 'rgba(255,253,247,0.6)' }}>
+                  <p className="text-lg mb-12 line-clamp-3 leading-relaxed font-arabic" style={{ color: '#526582' }}>
                     {language === 'ar' ? featuredPost.excerpt_ar : featuredPost.excerpt_en}
                   </p>
                   <div className={`flex items-center gap-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden" style={{ background: 'rgba(180,154,99,0.2)', border: '1px solid rgba(180,154,99,0.4)' }}>
+                    <div className="w-14 h-14 rounded-2xl flex items-center justify-center overflow-hidden" style={{ background: '#EFF4FF', border: '1px solid #DCE6F7' }}>
                       {featuredPost.authors?.photo_url ? (
                         <img src={featuredPost.authors.photo_url} className="w-full h-full object-cover rounded-2xl" alt="" />
                       ) : (
-                        <User size={24} style={{ color: '#E8D5A3' }} />
+                        <User size={24} style={{ color: '#F5B841' }} />
                       )}
                     </div>
                     <div className={isRTL ? 'text-right' : 'text-left'}>
-                      <p className="font-bold text-lg" style={{ color: '#FFFAF4' }}>
+                      <p className="font-bold text-lg" style={{ color: '#0F2B6B' }}>
                         {language === 'ar' ? featuredPost.authors?.name_ar : featuredPost.authors?.name_en}
                       </p>
-                      <p className="text-sm font-bold uppercase tracking-wider" style={{ color: 'rgba(180,154,99,0.7)' }}>
+                      <p className="text-sm font-bold uppercase tracking-wider" style={{ color: '#C68E17' }}>
                         {featuredPost.published_at
                           ? new Date(featuredPost.published_at).toLocaleDateString(
                               language === 'ar' ? 'ar-SA' : 'en-US',
@@ -134,35 +135,35 @@ export default function Blog() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1, duration: 0.8 }}
-                  className="group cursor-pointer"
+                  className="group cursor-pointer bg-white/95 backdrop-blur-xl rounded-[2.5rem] p-6 sm:p-8 border border-[#DCE6F7]"
                 >
                   <div className="flex flex-col gap-8">
                     <div
                       className="relative aspect-[21/9] rounded-[2rem] overflow-hidden transition-all duration-700 group-hover:-translate-y-2"
-                      style={{ boxShadow: '0 20px 60px -15px rgba(35,67,46,0.2)' }}
+                      style={{ boxShadow: '0 18px 45px -15px rgba(15, 43, 107, 0.12)' }}
                     >
                       <img
                         src={post.image_url || undefined}
                         className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
                         alt=""
                       />
-                      <div className="absolute inset-0 opacity-10 group-hover:opacity-0 transition-colors duration-500" style={{ background: '#8B0025' }} />
+                      <div className="absolute inset-0 opacity-10 group-hover:opacity-0 transition-colors duration-500" style={{ background: '#0F2B6B' }} />
                     </div>
                     <div className={isRTL ? 'text-right' : 'text-left'}>
                       <div className={`flex items-center gap-6 mb-5 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                        <span className="font-bold uppercase tracking-[0.2em] text-xs font-arabic" style={{ color: '#E8D5A3' }}>{post.category}</span>
-                        <div className="h-4 w-px" style={{ background: '#E8C9C9' }} />
-                        <span className="font-bold text-xs uppercase tracking-wider font-arabic" style={{ color: '#8B5A65' }}>
+                        <span className="font-bold uppercase tracking-[0.2em] text-xs font-arabic" style={{ color: '#F5B841' }}>{post.category}</span>
+                        <div className="h-4 w-px" style={{ background: '#DCE6F7' }} />
+                        <span className="font-bold text-xs uppercase tracking-wider font-arabic" style={{ color: '#526582' }}>
                           {post.read_time} {isRTL ? 'قراءة' : 'Read'}
                         </span>
                       </div>
-                      <h3 className="text-3xl md:text-4xl font-bold mb-5 leading-snug font-arabic group-hover:opacity-70 transition-opacity" style={{ color: '#8B0025' }}>
+                      <h3 className="text-3xl md:text-4xl font-bold mb-5 leading-snug font-arabic group-hover:opacity-80 transition-opacity" style={{ color: '#0F2B6B' }}>
                         {language === 'ar' ? post.title_ar : post.title_en}
                       </h3>
-                      <p className="text-lg line-clamp-2 mb-8 font-arabic" style={{ color: '#8B5A65' }}>
+                      <p className="text-lg line-clamp-2 mb-8 font-arabic" style={{ color: '#526582' }}>
                         {language === 'ar' ? post.excerpt_ar : post.excerpt_en}
                       </p>
-                      <div className={`flex items-center gap-3 font-bold group-hover:gap-5 transition-all duration-300 ${isRTL ? 'flex-row-reverse' : ''}`} style={{ color: '#8B0025' }}>
+                      <div className={`flex items-center gap-3 font-bold group-hover:gap-5 transition-all duration-300 ${isRTL ? 'flex-row-reverse' : ''}`} style={{ color: '#C68E17' }}>
                         <span className="font-arabic">{isRTL ? 'اقرأ المزيد' : 'Read Full Story'}</span>
                         {isRTL ? <ArrowLeft size={18} /> : <ArrowRight size={18} />}
                       </div>
@@ -174,9 +175,9 @@ export default function Blog() {
           </div>
 
           {/* Sidebar */}
-          <div className="lg:border-l lg:pl-12" style={{ borderColor: '#E8C9C9' }}>
-            <div className="sticky top-32">
-              <h3 className="text-2xl font-black mb-10 uppercase tracking-wider leading-none font-arabic" style={{ color: '#8B0025' }}>
+          <div className="lg:border-l lg:pl-12" style={{ borderColor: '#DCE6F7' }}>
+            <div className="sticky top-32 bg-white/95 backdrop-blur-xl rounded-3xl p-6 border border-[#DCE6F7] shadow-lg">
+              <h3 className="text-2xl font-black mb-10 uppercase tracking-wider leading-none font-arabic" style={{ color: '#0F2B6B' }}>
                 {isRTL ? 'الأكثر قراءة' : 'Trending'}
               </h3>
               <div className="flex flex-col gap-10">
@@ -189,17 +190,17 @@ export default function Blog() {
                       viewport={{ once: true }}
                       transition={{ delay: i * 0.1 }}
                     >
-                      <span className="text-5xl font-black leading-none group-hover:opacity-40 transition-opacity" style={{ color: 'rgba(180,154,99,0.15)', fontVariantNumeric: 'tabular-nums' }}>
+                      <span className="text-5xl font-black leading-none group-hover:opacity-60 transition-opacity" style={{ color: 'rgba(15, 43, 107, 0.18)', fontVariantNumeric: 'tabular-nums' }}>
                         0{i + 1}
                       </span>
                       <div className={isRTL ? 'text-right' : 'text-left'}>
-                        <p className="font-bold text-[11px] uppercase tracking-wider mb-1 font-arabic" style={{ color: '#E8D5A3' }}>{post.category}</p>
-                        <h4 className="text-base font-bold mb-2 leading-snug group-hover:opacity-60 transition-opacity font-arabic" style={{ color: '#8B0025' }}>
+                        <p className="font-bold text-[11px] uppercase tracking-wider mb-1 font-arabic" style={{ color: '#F5B841' }}>{post.category}</p>
+                        <h4 className="text-base font-bold mb-2 leading-snug group-hover:opacity-75 transition-opacity font-arabic" style={{ color: '#0F2B6B' }}>
                           {language === 'ar' ? post.title_ar : post.title_en}
                         </h4>
-                        <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${isRTL ? 'flex-row-reverse' : ''}`} style={{ color: '#8B5A65' }}>
+                        <div className={`flex items-center gap-2 text-xs font-bold uppercase tracking-wider ${isRTL ? 'flex-row-reverse' : ''}`} style={{ color: '#526582' }}>
                           <span className="font-arabic">{language === 'ar' ? post.authors?.name_ar : post.authors?.name_en}</span>
-                          <div className="w-1 h-1 rounded-full" style={{ background: '#E8C9C9' }} />
+                          <div className="w-1 h-1 rounded-full" style={{ background: '#F5B841' }} />
                           <span>{post.read_time}</span>
                         </div>
                       </div>

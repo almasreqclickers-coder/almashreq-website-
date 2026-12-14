@@ -1,5 +1,6 @@
-const SUPABASE_URL = 'https://pzrhpdtzrrcjdzikaepo.supabase.co';
-const SERVICE_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InB6cmhwZHR6cnJjamR6aWthZXBvIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5NDY0OTUyMiwiZXhwIjoyMTEwMjI1NTIyfQ.Q_O7yJH32gbeAbsEh5YrE1LaV8EEtUZ5zo4B7rgLASk';
+import 'dotenv/config';
+const SUPABASE_URL = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || 'https://mystvidwglfvnyitcvgh.supabase.co';
+const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY || '';
 
 const headers = {
   apikey: SERVICE_KEY,

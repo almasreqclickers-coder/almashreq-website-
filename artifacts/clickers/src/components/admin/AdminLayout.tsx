@@ -52,9 +52,9 @@ function AdminSidebar({
       {/* Header */}
       <div className="px-4 py-5 border-b border-white/5 flex items-center gap-3">
         <img
-          src="/logo.png"
-          alt="دار الرحاب"
-          className="w-9 h-9 flex-shrink-0 rounded-xl object-cover shadow-lg border border-amber-600/40 p-0.5 bg-emerald-950"
+          src="/logo.png?v=5"
+          alt="دار المشرق العربي"
+          className="w-9 h-9 flex-shrink-0 rounded-xl object-cover shadow-lg border border-amber-400/50 p-0.5 bg-[#0F2B6B]"
         />
         {!collapsed && (
           <motion.div
@@ -63,7 +63,7 @@ function AdminSidebar({
             exit={{ opacity: 0 }}
             className="flex-1 min-w-0"
           >
-            <p className="text-white font-bold text-sm font-arabic truncate">دار الرحاب</p>
+            <p className="text-white font-bold text-sm font-arabic truncate">دار المشرق العربي</p>
             <p className="text-slate-400 text-[10px] uppercase tracking-widest font-arabic">
               {isRTL ? 'لوحة الإدارة' : 'Admin Panel'}
             </p>

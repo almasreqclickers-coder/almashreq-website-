@@ -18,6 +18,7 @@ const sizes = [
   { name: 'favicon.png',          size: 192 },
   { name: 'favicon.ico',          size: 32  },
   { name: 'brand-icon.png',       size: 512 },
+  { name: 'logo.png',             size: 512 },
   { name: 'icon-512.png',         size: 512 },
   { name: 'pwa-192.png',          size: 192 },
   { name: 'pwa-512.png',          size: 512 },
@@ -31,10 +32,10 @@ for (const { name, size } of sizes) {
   console.log(`✓ ${name} (${size}x${size})`);
 }
 
-// Apple touch icon — with ivory background
+// Apple touch icon — with royal sapphire background
 await sharp(svgBuffer, { density: 300 })
   .resize(180, 180)
-  .flatten({ background: { r: 35, g: 67, b: 46 } }) // keep green bg
+  .flatten({ background: { r: 11, g: 33, b: 84 } }) // keep royal blue bg
   .png()
   .toFile(join(PUBLIC, 'apple-touch-icon.png'));
 console.log('✓ apple-touch-icon.png (180x180)');

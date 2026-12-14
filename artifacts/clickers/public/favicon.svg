@@ -1,34 +1,61 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <!-- Background: deep forest green rounded square -->
-  <rect width="64" height="64" rx="14" fill="#23432E"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="royalBg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#173D8C"/>
+      <stop offset="55%" stop-color="#0D255E"/>
+      <stop offset="100%" stop-color="#07163B"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="24" y1="16" x2="104" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFE48F"/>
+      <stop offset="50%" stop-color="#F5B841"/>
+      <stop offset="100%" stop-color="#C88719"/>
+    </linearGradient>
+    <linearGradient id="sunGlow" x1="64" y1="22" x2="64" y2="74" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFF4C2"/>
+      <stop offset="60%" stop-color="#F5B841"/>
+      <stop offset="100%" stop-color="#D9941C"/>
+    </linearGradient>
+  </defs>
 
-  <!-- Outer arch / dome — antique gold -->
-  <path d="M14 38 Q14 18 32 16 Q50 18 50 38" stroke="#B49A63" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+  <!-- Royal Sapphire Rounded Emblem -->
+  <rect width="128" height="128" rx="28" fill="url(#royalBg)"/>
+  <rect x="6" y="6" width="116" height="116" rx="23" stroke="url(#goldGrad)" stroke-width="2" stroke-opacity="0.7"/>
 
-  <!-- Book base — open pages spreading outward -->
-  <!-- Left page -->
-  <path d="M32 44 L14 40 L14 28 Q23 30 32 34 Z" fill="#B49A63" opacity="0.9"/>
-  <!-- Right page -->
-  <path d="M32 44 L50 40 L50 28 Q41 30 32 34 Z" fill="#C5AD7D" opacity="0.9"/>
-  <!-- Book spine line (center) -->
-  <line x1="32" y1="34" x2="32" y2="44" stroke="#23432E" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Subtle Radial Aura Behind Rising Sun -->
+  <circle cx="64" cy="54" r="32" fill="#F5B841" fill-opacity="0.12"/>
 
-  <!-- Left page lines (text simulation) -->
-  <line x1="18" y1="33" x2="28" y2="35.5" stroke="#23432E" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
-  <line x1="18" y1="36" x2="28" y2="38" stroke="#23432E" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
-  <line x1="18" y1="39" x2="28" y2="40.5" stroke="#23432E" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+  <!-- Islamic / Mashreq Pointed Arch Frame -->
+  <path d="M28 76 C28 48 44 30 64 22 C84 30 100 48 100 76" stroke="url(#goldGrad)" stroke-width="3" stroke-linecap="round" fill="none"/>
 
-  <!-- Right page lines (text simulation) -->
-  <line x1="46" y1="33" x2="36" y2="35.5" stroke="#23432E" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
-  <line x1="46" y1="36" x2="36" y2="38" stroke="#23432E" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
-  <line x1="46" y1="39" x2="36" y2="40.5" stroke="#23432E" stroke-width="0.9" stroke-linecap="round" opacity="0.6"/>
+  <!-- Rising Sun / Mashreq Star Rays -->
+  <g stroke="url(#goldGrad)" stroke-width="2.4" stroke-linecap="round">
+    <line x1="64" y1="30" x2="64" y2="37"/>
+    <line x1="46" y1="38" x2="51" y2="43"/>
+    <line x1="82" y1="38" x2="77" y2="43"/>
+    <line x1="38" y1="54" x2="45" y2="54"/>
+    <line x1="90" y1="54" x2="83" y2="54"/>
+  </g>
 
-  <!-- Gold star / ornament at apex of arch -->
-  <circle cx="32" cy="15.5" r="2.5" fill="#B49A63"/>
-  <line x1="32" y1="11.5" x2="32" y2="19.5" stroke="#B49A63" stroke-width="1.2"/>
-  <line x1="28" y1="15.5" x2="36" y2="15.5" stroke="#B49A63" stroke-width="1.2"/>
+  <!-- Rising Sun Disc -->
+  <path d="M48 64 A16 16 0 0 1 80 64 Z" fill="url(#sunGlow)"/>
+  <circle cx="64" cy="22" r="3.5" fill="#FFE48F"/>
 
-  <!-- Subtle glow dots on arch corners -->
-  <circle cx="14" cy="38" r="1.5" fill="#B49A63"/>
-  <circle cx="50" cy="38" r="1.5" fill="#B49A63"/>
+  <!-- Open Book — Pure White Luminous Pages with Gold Trim -->
+  <!-- Outer Gold Cover -->
+  <path d="M22 72 L64 82 L106 72 L106 94 L64 104 L22 94 Z" fill="url(#goldGrad)"/>
+  <!-- Left White Page -->
+  <path d="M26 68 Q45 69 64 78 L64 98 Q45 90 26 90 Z" fill="#FFFFFF"/>
+  <!-- Right White Page -->
+  <path d="M102 68 Q83 69 64 78 L64 98 Q83 90 102 90 Z" fill="#F1F5FF"/>
+  <!-- Center Spine & Sapphire Jewel -->
+  <line x1="64" y1="77" x2="64" y2="99" stroke="#0D255E" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="64" cy="99" r="4.5" fill="#1D4ED8" stroke="#FFE48F" stroke-width="1.8"/>
+
+  <!-- Subtle Page Lines -->
+  <g stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.45">
+    <line x1="33" y1="75" x2="55" y2="80"/>
+    <line x1="33" y1="81" x2="55" y2="86"/>
+    <line x1="95" y1="75" x2="73" y2="80"/>
+    <line x1="95" y1="81" x2="73" y2="86"/>
+  </g>
 </svg>

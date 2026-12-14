@@ -27,9 +27,9 @@ export function WorldCard({ world, index = 0 }: WorldCardProps) {
         <div
           className="cursor-pointer relative rounded-[2.5rem] overflow-hidden aspect-[16/10] transition-all duration-700 hover:scale-[1.01]"
           style={{
-            background: '#6B0020',
-            boxShadow: '0 20px 50px -10px rgba(35,67,46,0.3)',
-            border: '1px solid rgba(180,154,99,0.3)'
+            background: '#0F2B6B',
+            boxShadow: '0 20px 45px -10px rgba(15, 43, 107, 0.28)',
+            border: '1px solid rgba(212, 155, 26, 0.45)'
           }}
         >
           {/* Background Image */}
@@ -41,14 +41,14 @@ export function WorldCard({ world, index = 0 }: WorldCardProps) {
               loading="lazy"
             />
           ) : (
-            <div className="absolute inset-0 w-full h-full" style={{ backgroundColor: world.color_primary || '#8B0025' }} />
+            <div className="absolute inset-0 w-full h-full" style={{ backgroundColor: world.color_primary || '#173D8C' }} />
           )}
 
-          {/* Sophisticated Gradients */}
+          {/* Sophisticated Cosmic Sapphire Gradients */}
           <div
             className="absolute inset-0"
             style={{
-              background: 'linear-gradient(to top, rgba(25,58,40,0.95) 0%, rgba(25,58,40,0.6) 50%, rgba(25,58,40,0.2) 100%)'
+              background: 'linear-gradient(to top, rgba(11, 33, 84, 0.94) 0%, rgba(15, 43, 107, 0.62) 55%, rgba(15, 43, 107, 0.2) 100%)'
             }}
           />
 
@@ -56,10 +56,10 @@ export function WorldCard({ world, index = 0 }: WorldCardProps) {
           <div className={`absolute top-6 ${isRTL ? 'right-6' : 'left-6'}`}>
             <div
               className="flex items-center gap-2 px-4 py-2 rounded-full shadow-lg"
-              style={{ background: 'rgba(255,253,247,0.9)', backdropFilter: 'blur(8px)', border: '1px solid #E8C9C9' }}
+              style={{ background: 'rgba(255, 255, 255, 0.94)', backdropFilter: 'blur(8px)', border: '1px solid rgba(212, 155, 26, 0.55)' }}
             >
-              <BookOpen size={14} style={{ color: '#8B0025' }} />
-              <span className="text-xs font-bold font-arabic" style={{ color: '#8B0025' }}>
+              <BookOpen size={14} style={{ color: '#0F2B6B' }} />
+              <span className="text-xs font-bold font-arabic" style={{ color: '#0F2B6B' }}>
                 {t.worlds.books}
               </span>
             </div>
@@ -67,19 +67,19 @@ export function WorldCard({ world, index = 0 }: WorldCardProps) {
 
           {/* Content Area */}
           <div className={`absolute inset-0 flex flex-col justify-end p-8 md:p-10 ${isRTL ? 'text-right' : 'text-left'}`}>
-            <span className="font-bold text-xs tracking-[0.3em] uppercase mb-2 font-arabic" style={{ color: '#E8D5A3' }}>
+            <span className="font-bold text-xs tracking-[0.3em] uppercase mb-2 font-arabic" style={{ color: '#F5B841' }}>
               {isRTL ? 'سلسلة أدبية' : 'Narrative Series'}
             </span>
-            <h3 className="font-black text-2xl md:text-3xl mb-3 leading-tight font-arabic" style={{ color: '#FFFAF4' }}>
+            <h3 className="font-black text-2xl md:text-3xl mb-3 leading-tight font-arabic" style={{ color: '#FFFFFF' }}>
               {name}
             </h3>
-            <p className={`text-sm line-clamp-2 mb-6 max-w-sm font-arabic leading-relaxed ${isRTL ? 'ml-auto' : 'mr-auto'}`} style={{ color: 'rgba(255,253,247,0.7)' }}>
+            <p className={`text-sm line-clamp-2 mb-6 max-w-sm font-arabic leading-relaxed ${isRTL ? 'ml-auto' : 'mr-auto'}`} style={{ color: 'rgba(239, 244, 255, 0.9)' }}>
               {description}
             </p>
 
             <motion.div
               className={`inline-flex items-center gap-3 text-sm font-bold font-arabic ${isRTL ? 'flex-row-reverse' : ''}`}
-              style={{ color: '#E8D5A3' }}
+              style={{ color: '#FFE48F' }}
             >
               <span>{t.worlds.explore}</span>
               <motion.div

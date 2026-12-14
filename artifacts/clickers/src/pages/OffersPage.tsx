@@ -41,13 +41,13 @@ function Countdown({ endDate }: { endDate: string }) {
           <div className="text-center">
             <div
               className="w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm font-mono"
-              style={{ background: '#F9EDE8', color: '#8B0025', border: '1px solid #E8C9C9' }}
+              style={{ background: '#EFF4FF', color: '#0F2B6B', border: '1px solid #DCE6F7' }}
             >
               {String(value).padStart(2, '0')}
             </div>
-            <p className="text-[10px] font-bold font-arabic mt-1" style={{ color: '#8B5A65' }}>{label}</p>
+            <p className="text-[10px] font-bold font-arabic mt-1" style={{ color: '#526582' }}>{label}</p>
           </div>
-          {i < 3 && <span className="font-bold mb-4" style={{ color: '#E8D5A3' }}>:</span>}
+          {i < 3 && <span className="font-bold mb-4" style={{ color: '#F5B841' }}>:</span>}
         </div>
       ))}
     </div>
@@ -65,23 +65,23 @@ export function OffersPage() {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24" style={{ background: '#FDF8F0' }}>
+    <div className="min-h-screen pt-32 pb-24 bg-transparent">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center gap-3 mb-4">
-            <div className="h-px w-8" style={{ background: '#E8D5A3' }} />
-            <span className="font-bold uppercase tracking-[0.3em] text-xs font-arabic" style={{ color: '#E8D5A3' }}>
+            <div className="h-px w-8" style={{ background: '#F5B841' }} />
+            <span className="font-bold uppercase tracking-[0.3em] text-xs font-arabic" style={{ color: '#F5B841' }}>
               {isRTL ? 'باقات وحزم حصرية' : 'Exclusive Deals'}
             </span>
-            <div className="h-px w-8" style={{ background: '#E8D5A3' }} />
+            <div className="h-px w-8" style={{ background: '#F5B841' }} />
           </div>
-          <h1 className="text-4xl md:text-6xl font-black font-arabic mb-4" style={{ color: '#8B0025' }}>
+          <h1 className="text-4xl md:text-6xl font-black font-arabic mb-4" style={{ color: '#0F2B6B' }}>
             {isRTL ? 'عروض وإصدارات خاصة' : 'Special Offers'}
           </h1>
-          <p className="text-base md:text-lg font-arabic max-w-2xl mx-auto leading-relaxed" style={{ color: '#8B5A65' }}>
+          <p className="text-base md:text-lg font-arabic max-w-2xl mx-auto leading-relaxed" style={{ color: '#526582' }}>
             {isRTL
-              ? 'اقتنِ باقاتك المفضلة من إصدارات دار الرحاب بأسعار تشجيعية وتوصيل مميز.'
+              ? 'اقتنِ باقاتك المفضلة من إصدارات دار المشرق العربي بأسعار تشجيعية وتوصيل مميز.'
               : 'Discover curated bundles and special publishing packages.'}
           </p>
         </div>
@@ -94,11 +94,11 @@ export function OffersPage() {
             return (
               <motion.div
                 key={offer.id}
-                className="rounded-3xl overflow-hidden transition-all duration-300"
+                className="rounded-3xl overflow-hidden transition-all duration-300 backdrop-blur-xl"
                 style={{
-                  background: '#FFFAF4',
-                  border: '1px solid #E8C9C9',
-                  boxShadow: '0 8px 30px rgba(35,67,46,0.06)'
+                  background: 'rgba(255, 255, 255, 0.96)',
+                  border: '1px solid #DCE6F7',
+                  boxShadow: '0 16px 40px rgba(15, 43, 107, 0.1)'
                 }}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -117,8 +117,8 @@ export function OffersPage() {
                     className="absolute inset-0"
                     style={{
                       background: isRTL
-                        ? 'linear-gradient(to left, rgba(255,253,247,0.96) 0%, rgba(255,253,247,0.85) 50%, rgba(255,253,247,0.3) 100%)'
-                        : 'linear-gradient(to right, rgba(255,253,247,0.96) 0%, rgba(255,253,247,0.85) 50%, rgba(255,253,247,0.3) 100%)'
+                        ? 'linear-gradient(to left, rgba(15, 43, 107, 0.95) 0%, rgba(23, 61, 140, 0.82) 55%, rgba(15, 43, 107, 0.25) 100%)'
+                        : 'linear-gradient(to right, rgba(15, 43, 107, 0.95) 0%, rgba(23, 61, 140, 0.82) 55%, rgba(15, 43, 107, 0.25) 100%)'
                     }}
                   />
 
@@ -126,9 +126,9 @@ export function OffersPage() {
                     <div className={`flex items-center gap-2 mb-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
                       <span
                         className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold font-arabic"
-                        style={{ background: '#8B0025', color: '#FFFAF4' }}
+                        style={{ background: '#F5B841', color: '#0B2154' }}
                       >
-                        <Icon size={12} style={{ color: '#E8D5A3' }} />
+                        <Icon size={12} style={{ color: '#0B2154' }} />
                         {offer.type === 'flash' ? (language === 'ar' ? 'عرض فوري' : 'Flash Sale') :
                          offer.type === 'bundle' ? (language === 'ar' ? 'حزمة كتب' : 'Curated Bundle') :
                          offer.type === 'launch' ? (language === 'ar' ? 'تدشين حصري' : 'New Launch') :
@@ -136,22 +136,22 @@ export function OffersPage() {
                       </span>
                       <span
                         className="px-3 py-1 rounded-full text-xs font-bold font-mono"
-                        style={{ background: '#F9EDE8', color: '#8B0025', border: '1px solid #E8C9C9' }}
+                        style={{ background: '#0F2B6B', color: '#FFE48F', border: '1px solid rgba(245, 184, 65, 0.5)' }}
                       >
                         خصم {offer.discountPercent}%
                       </span>
                     </div>
 
-                    <h3 className="text-2xl md:text-3xl font-black mb-2 font-arabic" style={{ color: '#8B0025' }}>
+                    <h3 className="text-2xl md:text-3xl font-black mb-2 font-arabic" style={{ color: '#FFFFFF' }}>
                       {language === 'ar' ? offer.titleAr : offer.titleEn}
                     </h3>
-                    <p className="text-sm md:text-base mb-4 max-w-xl font-arabic line-clamp-2" style={{ color: '#8B5A65' }}>
+                    <p className="text-sm md:text-base mb-4 max-w-xl font-arabic line-clamp-2" style={{ color: '#EFF4FF' }}>
                       {language === 'ar' ? offer.descriptionAr : offer.descriptionEn}
                     </p>
 
                     <div className={`flex flex-wrap items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                      <div className={`flex items-center gap-2 text-xs font-bold font-arabic ${isRTL ? 'flex-row-reverse' : ''}`} style={{ color: '#8B0025' }}>
-                        <Clock size={14} style={{ color: '#E8D5A3' }} />
+                      <div className={`flex items-center gap-2 text-xs font-bold font-arabic ${isRTL ? 'flex-row-reverse' : ''}`} style={{ color: '#FFE48F' }}>
+                        <Clock size={14} style={{ color: '#F5B841' }} />
                         <span>ينتهي خلال:</span>
                         <Countdown endDate={offer.endDate} />
                       </div>
@@ -160,16 +160,16 @@ export function OffersPage() {
                 </div>
 
                 {/* Content Box */}
-                <div className="p-6 md:p-8 border-t" style={{ borderColor: '#F9EDE8' }}>
+                <div className="p-6 md:p-8 border-t" style={{ borderColor: '#DCE6F7' }}>
                   <div className={`flex flex-wrap items-center justify-between gap-4 mb-6 ${isRTL ? 'flex-row-reverse' : ''}`}>
                     {offer.code && (
                       <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                        <span className="text-sm font-bold font-arabic" style={{ color: '#8B5A65' }}>
+                        <span className="text-sm font-bold font-arabic" style={{ color: '#526582' }}>
                           {language === 'ar' ? 'كود الخصم المعتمد:' : 'Promo Code:'}
                         </span>
                         <span
                           className="px-4 py-2 font-mono font-bold text-sm rounded-xl tracking-wider"
-                          style={{ background: '#F9EDE8', color: '#8B0025', border: '1px solid #E8C9C9' }}
+                          style={{ background: '#EFF4FF', color: '#0F2B6B', border: '1px solid #DCE6F7' }}
                         >
                           {offer.code}
                         </span>
@@ -178,7 +178,7 @@ export function OffersPage() {
                     <Link href="/store">
                       <motion.button
                         className="px-7 py-3 rounded-full font-bold font-arabic text-sm shadow-md transition-all"
-                        style={{ background: '#8B0025', color: '#FFFAF4' }}
+                        style={{ background: '#F5B841', color: '#0B2154' }}
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
                         data-testid={`claim-offer-${offer.id}`}
@@ -190,7 +190,7 @@ export function OffersPage() {
 
                   {offerBooks.length > 0 && (
                     <div>
-                      <p className={`text-xs font-bold font-arabic uppercase tracking-wider mb-4 ${isRTL ? 'text-right' : ''}`} style={{ color: '#E8D5A3' }}>
+                      <p className={`text-xs font-bold font-arabic uppercase tracking-wider mb-4 ${isRTL ? 'text-right' : ''}`} style={{ color: '#F5B841' }}>
                         {isRTL ? 'الكتب المشمولة ضمن هذا العرض:' : 'Included Publications:'}
                       </p>
                       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">

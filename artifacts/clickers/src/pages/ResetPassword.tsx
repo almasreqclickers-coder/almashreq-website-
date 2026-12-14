@@ -39,25 +39,25 @@ export function ResetPassword() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-32" style={{ background: '#FDF8F0' }}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-32 bg-transparent">
       <motion.div
         className="relative w-full max-w-md"
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
       >
         <div
-          className="rounded-[2.5rem] p-8 md:p-10"
+          className="rounded-[2.5rem] p-8 md:p-10 backdrop-blur-xl"
           style={{
-            background: '#FFFAF4',
-            border: '1px solid #E8C9C9',
-            boxShadow: '0 20px 60px rgba(35,67,46,0.06)'
+            background: 'rgba(255, 255, 255, 0.96)',
+            border: '1px solid #DCE6F7',
+            boxShadow: '0 24px 60px rgba(15, 43, 107, 0.14)'
           }}
         >
           <div className="text-center mb-6">
-            <span className="font-bold uppercase tracking-[0.2em] text-xs font-arabic" style={{ color: '#E8D5A3' }}>
+            <span className="font-bold uppercase tracking-[0.2em] text-xs font-arabic" style={{ color: '#F5B841' }}>
               {isRTL ? 'أمان الحساب' : 'Security'}
             </span>
-            <h2 className="text-2xl font-black mt-1 font-arabic" style={{ color: '#8B0025' }}>
+            <h2 className="text-2xl font-black mt-1 font-arabic" style={{ color: '#0F2B6B' }}>
               {isRTL ? 'تعيين كلمة مرور جديدة' : 'Reset Your Password'}
             </h2>
           </div>
@@ -70,23 +70,23 @@ export function ResetPassword() {
             >
               <div
                 className="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4"
-                style={{ background: 'rgba(35,67,46,0.1)', color: '#8B0025' }}
+                style={{ background: 'rgba(212, 155, 26, 0.14)', color: '#D49B1A' }}
               >
                 <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                 </svg>
               </div>
-              <p className="text-lg font-bold font-arabic" style={{ color: '#8B0025' }}>
+              <p className="text-lg font-bold font-arabic" style={{ color: '#0F2B6B' }}>
                 {isRTL ? 'تم تغيير كلمة المرور بنجاح' : 'Password changed successfully!'}
               </p>
-              <p className="text-sm font-arabic" style={{ color: '#8B5A65' }}>
+              <p className="text-sm font-arabic" style={{ color: '#526582' }}>
                 {isRTL ? 'سيتم تحويلك إلى صفحة الدخول تلقائياً...' : 'Redirecting to sign in...'}
               </p>
             </motion.div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-5" dir={isRTL ? 'rtl' : 'ltr'}>
               <div>
-                <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#3D0010' }}>
+                <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#0F2B6B' }}>
                   {isRTL ? 'كلمة المرور الجديدة' : 'New Password'}
                 </label>
                 <div className="relative">
@@ -100,16 +100,16 @@ export function ResetPassword() {
                     dir="ltr"
                     className="w-full px-4 py-3 rounded-xl font-bold text-sm transition-all focus:outline-none pr-12 text-left"
                     style={{
-                      background: '#FDF8F0',
-                      border: '1px solid #E8C9C9',
-                      color: '#3D0010'
+                      background: '#EFF4FF',
+                      border: '1px solid #DCE6F7',
+                      color: '#0F2B6B'
                     }}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
                     className="absolute top-1/2 -translate-y-1/2 right-4 transition-colors"
-                    style={{ color: '#8B5A65' }}
+                    style={{ color: '#526582' }}
                   >
                     {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
@@ -117,7 +117,7 @@ export function ResetPassword() {
               </div>
 
               <div>
-                <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#3D0010' }}>
+                <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#0F2B6B' }}>
                   {isRTL ? 'تأكيد كلمة المرور' : 'Confirm Password'}
                 </label>
                 <input
@@ -129,15 +129,15 @@ export function ResetPassword() {
                   dir="ltr"
                   className="w-full px-4 py-3 rounded-xl font-bold text-sm transition-all focus:outline-none text-left"
                   style={{
-                    background: '#FDF8F0',
-                    border: '1px solid #E8C9C9',
-                    color: '#3D0010'
+                    background: '#EFF4FF',
+                    border: '1px solid #DCE6F7',
+                    color: '#0F2B6B'
                   }}
                 />
               </div>
 
               {error && (
-                <p className="text-sm font-bold p-3 rounded-xl font-arabic bg-red-50 text-red-600 border border-red-200">
+                <p className="text-sm font-bold p-3 rounded-xl font-arabic bg-red-50 text-red-700 border border-red-200">
                   {error}
                 </p>
               )}
@@ -147,8 +147,8 @@ export function ResetPassword() {
                 disabled={isLoading}
                 className="w-full py-4 rounded-full font-bold font-arabic text-sm shadow-md transition-all flex items-center justify-center gap-2"
                 style={{
-                  background: '#8B0025',
-                  color: '#FFFAF4'
+                  background: 'linear-gradient(135deg, #0F2B6B, #173D8C)',
+                  color: '#FFFFFF'
                 }}
               >
                 {isLoading ? (

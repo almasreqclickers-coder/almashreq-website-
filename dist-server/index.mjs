@@ -28510,7 +28510,7 @@ var require_pino = __commonJS({
     function pinoBundlerAbsolutePath(p) {
       try {
         const path3 = __require("path");
-        const outputDir = "E:\\zahmet kotab website\\alrehab website\\alrehab website\\dist-server";
+        const outputDir = "E:\\almashreq website\\almashreq website\\dist-server";
         return path3.resolve(outputDir, p.replace(/^\.\//, ""));
       } catch (e) {
         const f = new Function("p", "return new URL(p, import.meta.url).pathname");

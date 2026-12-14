@@ -64,7 +64,7 @@ export function AuthPage() {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 py-32" style={{ background: '#FDF8F0' }}>
+    <div className="min-h-screen flex items-center justify-center px-4 py-32 bg-transparent">
       <motion.div
         className="relative w-full max-w-md"
         initial={{ opacity: 0, y: 30 }}
@@ -76,10 +76,10 @@ export function AuthPage() {
           <Link href="/">
             <div className="inline-flex items-center gap-3 cursor-pointer group">
               <div
-                className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-md transition-transform group-hover:scale-105"
-                style={{ background: '#8B0025', border: '1px solid #E8D5A3' }}
+                className="w-14 h-14 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-105"
+                style={{ background: '#0F2B6B', border: '1px solid rgba(212, 155, 26, 0.65)' }}
               >
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E8D5A3" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#F5B841" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z" />
                   <path d="M6 6h10" />
                   <path d="M6 10h10" />
@@ -87,8 +87,8 @@ export function AuthPage() {
                 </svg>
               </div>
               <div className={isRTL ? 'text-right' : 'text-left'}>
-                <p className="font-arabic font-extrabold text-2xl leading-none" style={{ color: '#8B0025' }}>دار الرحاب</p>
-                <p className="text-xs font-bold font-arabic mt-1" style={{ color: '#E8D5A3' }}>للنشر والتوزيع</p>
+                <p className="font-arabic font-extrabold text-2xl leading-none" style={{ color: '#0F2B6B' }}>دار المشرق العربي</p>
+                <p className="text-xs font-bold font-arabic mt-1" style={{ color: '#526582' }}>للنشر والتوزيع</p>
               </div>
             </div>
           </Link>
@@ -96,11 +96,11 @@ export function AuthPage() {
 
         {/* Card Box */}
         <div
-          className="rounded-[2.5rem] overflow-hidden"
+          className="rounded-[2.5rem] overflow-hidden backdrop-blur-xl"
           style={{
-            background: '#FFFAF4',
-            border: '1px solid #E8C9C9',
-            boxShadow: '0 20px 60px rgba(35,67,46,0.08)'
+            background: 'rgba(255, 255, 255, 0.96)',
+            border: '1px solid #DCE6F7',
+            boxShadow: '0 24px 60px rgba(15, 43, 107, 0.14)'
           }}
         >
           {user ? (
@@ -108,32 +108,32 @@ export function AuthPage() {
             <div className="p-8 text-center space-y-6" dir={isRTL ? 'rtl' : 'ltr'}>
               <div
                 className="w-16 h-16 rounded-full flex items-center justify-center mx-auto"
-                style={{ background: 'rgba(35,67,46,0.1)', color: '#8B0025', border: '1px solid #E8C9C9' }}
+                style={{ background: '#EFF4FF', color: '#D49B1A', border: '1px solid #DCE6F7' }}
               >
                 {isAdmin ? <ShieldCheck size={32} /> : <UserCheck size={32} />}
               </div>
 
               <div>
-                <h3 className="text-xl font-bold font-arabic mb-1" style={{ color: '#8B0025' }}>
+                <h3 className="text-xl font-bold font-arabic mb-1" style={{ color: '#0F2B6B' }}>
                   {isRTL ? `أهلاً بك، ${profile?.full_name || 'قارئنا العزيز'}` : `Welcome, ${profile?.full_name || 'User'}`}
                 </h3>
-                <p className="text-xs font-mono" style={{ color: '#8B5A65' }}>{user.email}</p>
+                <p className="text-xs font-mono" style={{ color: '#526582' }}>{user.email}</p>
                 <div
                   className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold font-arabic"
-                  style={{ background: '#F9EDE8', color: '#8B0025', border: '1px solid #E8C9C9' }}
+                  style={{ background: '#EFF4FF', color: '#0F2B6B', border: '1px solid #DCE6F7' }}
                 >
                   {isAdmin ? (isRTL ? 'إدارة الدار (Admin)' : 'Admin Role') : (isRTL ? 'عضوية القارئ' : 'Reader Role')}
                 </div>
               </div>
 
               {success && (
-                <div className="text-sm font-bold p-3 rounded-xl font-arabic" style={{ background: 'rgba(35,67,46,0.1)', color: '#8B0025' }}>
+                <div className="text-sm font-bold p-3 rounded-xl font-arabic" style={{ background: 'rgba(212, 155, 26, 0.12)', color: '#C68E17' }}>
                   {success}
                 </div>
               )}
 
               {error && (
-                <div className="text-sm font-bold p-3 rounded-xl font-arabic bg-red-50 text-red-600 border border-red-200">
+                <div className="text-sm font-bold p-3 rounded-xl font-arabic bg-red-50 text-red-700 border border-red-200">
                   {error}
                 </div>
               )}
@@ -143,7 +143,7 @@ export function AuthPage() {
                   <button
                     onClick={() => navigate('/admin')}
                     className="w-full py-3.5 rounded-full font-bold transition-all flex items-center justify-center gap-2 font-arabic text-sm shadow-md"
-                    style={{ background: '#8B0025', color: '#FFFAF4' }}
+                    style={{ background: '#0F2B6B', color: '#FFFFFF' }}
                   >
                     <LayoutDashboard size={18} />
                     <span>{isRTL ? 'الانتقال إلى لوحة إدارة الدار' : 'Go to Admin Panel'}</span>
@@ -153,7 +153,7 @@ export function AuthPage() {
                 <button
                   onClick={() => signOut()}
                   className="w-full py-3 rounded-full font-bold transition-all flex items-center justify-center gap-2 font-arabic text-sm"
-                  style={{ background: '#F9EDE8', color: '#8B5A65', border: '1px solid #E8C9C9' }}
+                  style={{ background: '#EFF4FF', color: '#526582', border: '1px solid #DCE6F7' }}
                 >
                   <LogOut size={16} />
                   <span>{isRTL ? 'تسجيل الخروج' : 'Sign Out'}</span>
@@ -163,7 +163,7 @@ export function AuthPage() {
           ) : (
             <>
               {/* Mode Tabs */}
-              <div className="flex border-b" style={{ borderColor: '#E8C9C9' }}>
+              <div className="flex border-b" style={{ borderColor: '#DCE6F7' }}>
                 {(['login', 'register'] as Mode[]).filter(m => m !== 'forgot').map((m) => {
                   const isActive = mode === m;
                   return (
@@ -172,8 +172,8 @@ export function AuthPage() {
                       onClick={() => { setMode(m); setError(null); setSuccess(null); }}
                       className="flex-1 py-4 font-bold text-sm font-arabic transition-all"
                       style={{
-                        background: isActive ? '#8B0025' : '#F9EDE8',
-                        color: isActive ? '#FFFAF4' : '#8B5A65'
+                        background: isActive ? '#0F2B6B' : '#EFF4FF',
+                        color: isActive ? '#FFFFFF' : '#526582'
                       }}
                     >
                       {m === 'login'
@@ -198,7 +198,7 @@ export function AuthPage() {
                   >
                     {mode === 'register' && (
                       <div>
-                        <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#3D0010' }}>
+                        <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#0F2B6B' }}>
                           {isRTL ? 'الاسم الكامل' : 'Full Name'}
                         </label>
                         <input
@@ -209,16 +209,16 @@ export function AuthPage() {
                           required
                           className="w-full px-4 py-3 rounded-xl font-bold font-arabic text-sm transition-all focus:outline-none"
                           style={{
-                            background: '#FDF8F0',
-                            border: '1px solid #E8C9C9',
-                            color: '#3D0010'
+                            background: '#EFF4FF',
+                            border: '1px solid #DCE6F7',
+                            color: '#0F2B6B'
                           }}
                         />
                       </div>
                     )}
 
                     <div>
-                      <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#3D0010' }}>
+                      <label className="block text-xs font-bold font-arabic mb-2" style={{ color: '#0F2B6B' }}>
                         {isRTL ? 'البريد الإلكتروني' : 'Email'}
                       </label>
                       <input
@@ -230,9 +230,9 @@ export function AuthPage() {
                         className="w-full px-4 py-3 rounded-xl font-bold text-sm transition-all focus:outline-none text-left"
                         dir="ltr"
                         style={{
-                          background: '#FDF8F0',
-                          border: '1px solid #E8C9C9',
-                          color: '#3D0010'
+                          background: '#EFF4FF',
+                          border: '1px solid #DCE6F7',
+                          color: '#0F2B6B'
                         }}
                       />
                     </div>
@@ -240,7 +240,7 @@ export function AuthPage() {
                     {mode !== 'forgot' && (
                       <div>
                         <div className="flex items-center justify-between mb-2">
-                          <label className="text-xs font-bold font-arabic" style={{ color: '#3D0010' }}>
+                          <label className="text-xs font-bold font-arabic" style={{ color: '#0F2B6B' }}>
                             {isRTL ? 'كلمة المرور' : 'Password'}
                           </label>
                           {mode === 'login' && (
@@ -248,7 +248,7 @@ export function AuthPage() {
                               type="button"
                               onClick={() => { setMode('forgot'); setError(null); setSuccess(null); }}
                               className="text-xs font-bold font-arabic transition-colors"
-                              style={{ color: '#E8D5A3' }}
+                              style={{ color: '#C68E17' }}
                             >
                               {isRTL ? 'نسيت كلمة المرور؟' : 'Forgot Password?'}
                             </button>
@@ -265,16 +265,16 @@ export function AuthPage() {
                             dir="ltr"
                             className="w-full px-4 py-3 rounded-xl font-bold text-sm transition-all focus:outline-none pr-12 text-left"
                             style={{
-                              background: '#FDF8F0',
-                              border: '1px solid #E8C9C9',
-                              color: '#3D0010'
+                              background: '#EFF4FF',
+                              border: '1px solid #DCE6F7',
+                              color: '#0F2B6B'
                             }}
                           />
                           <button
                             type="button"
                             onClick={() => setShowPassword(!showPassword)}
                             className="absolute top-1/2 -translate-y-1/2 right-4 transition-colors"
-                            style={{ color: '#8B5A65' }}
+                            style={{ color: '#526582' }}
                           >
                             {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                           </button>
@@ -287,7 +287,7 @@ export function AuthPage() {
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         className={`text-sm font-bold p-3 rounded-xl font-arabic ${isRTL ? 'text-right' : ''}`}
-                        style={{ background: 'rgba(35,67,46,0.1)', color: '#8B0025' }}
+                        style={{ background: 'rgba(212, 155, 26, 0.12)', color: '#C68E17' }}
                       >
                         {success}
                       </motion.div>
@@ -297,7 +297,7 @@ export function AuthPage() {
                       <motion.p
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
-                        className={`text-sm font-bold p-3 rounded-xl font-arabic bg-red-50 text-red-600 border border-red-200 ${isRTL ? 'text-right' : ''}`}
+                        className={`text-sm font-bold p-3 rounded-xl font-arabic bg-red-50 text-red-700 border border-red-200 ${isRTL ? 'text-right' : ''}`}
                       >
                         {error}
                       </motion.p>
@@ -308,9 +308,9 @@ export function AuthPage() {
                       disabled={isLoading}
                       className="w-full py-4 rounded-full font-bold font-arabic text-sm shadow-md transition-all flex items-center justify-center gap-2 mt-2"
                       style={{
-                        background: '#8B0025',
-                        color: '#FFFAF4',
-                        boxShadow: '0 8px 20px rgba(35,67,46,0.2)'
+                        background: 'linear-gradient(135deg, #0F2B6B, #173D8C)',
+                        color: '#FFFFFF',
+                        boxShadow: '0 8px 24px rgba(15, 43, 107, 0.22)'
                       }}
                       whileHover={{ scale: 1.02 }}
                       whileTap={{ scale: 0.98 }}
@@ -336,7 +336,7 @@ export function AuthPage() {
                         type="button"
                         onClick={() => { setMode('login'); setError(null); setSuccess(null); }}
                         className="w-full text-xs font-bold font-arabic transition-colors text-center mt-3"
-                        style={{ color: '#8B5A65' }}
+                        style={{ color: '#526582' }}
                       >
                         {isRTL ? 'العودة لتسجيل الدخول' : 'Back to Login'}
                       </button>
