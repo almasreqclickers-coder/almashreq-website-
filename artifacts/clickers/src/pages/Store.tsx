@@ -112,15 +112,15 @@ export function Store() {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder={isRTL ? 'ابحث عن عنوان كتاب أو مؤلف...' : 'Search titles or authors...'}
-              className={`w-full py-4 ${isRTL ? 'pr-12 pl-4 text-right' : 'pl-12 pr-4 text-left'} bg-white/95 backdrop-blur-xl border border-[#DCE6F7] rounded-full text-[#0F2B6B] font-semibold placeholder-[#526582]/60 focus:outline-none focus:border-[#D49B1A] focus:ring-2 focus:ring-[#D49B1A]/20 shadow-lg transition-all`}
+              className={`w-full py-3.5 sm:py-4 ${isRTL ? 'pr-12 pl-4 text-right' : 'pl-12 pr-4 text-left'} bg-white/95 backdrop-blur-xl border border-[#DCE6F7] rounded-full text-sm sm:text-base text-[#0F2B6B] font-semibold placeholder-[#526582]/60 focus:outline-none focus:border-[#D49B1A] focus:ring-2 focus:ring-[#D49B1A]/20 shadow-lg transition-all`}
             />
           </div>
 
-          <div className="flex items-center gap-3 w-full lg:w-auto">
+          <div className="flex items-center gap-2.5 sm:gap-3 w-full lg:w-auto">
             {/* Filter Toggle Button */}
             <motion.button
               onClick={() => setShowFilters(!showFilters)}
-              className={`flex-1 lg:flex-none flex items-center justify-center gap-2.5 px-6 py-4 rounded-full border transition-all font-bold text-xs shadow-lg backdrop-blur-xl ${
+              className={`flex-1 lg:flex-none flex items-center justify-center gap-2 px-4 sm:px-6 py-3.5 sm:py-4 rounded-full border transition-all font-bold text-xs shadow-lg backdrop-blur-xl ${
                 showFilters 
                   ? 'bg-[#0F2B6B] text-white border-[#0F2B6B]' 
                   : 'bg-white/95 border-[#DCE6F7] text-[#0F2B6B] hover:border-[#D49B1A]'
@@ -132,11 +132,11 @@ export function Store() {
             </motion.button>
 
             {/* Sort Select */}
-            <div className="relative flex-1 lg:flex-none min-w-[170px]">
+            <div className="relative flex-1 lg:flex-none min-w-0 sm:min-w-[170px]">
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as SortOption)}
-                className="w-full appearance-none bg-white/95 backdrop-blur-xl border border-[#DCE6F7] rounded-full px-5 py-4 font-bold text-xs text-[#0F2B6B] focus:outline-none focus:border-[#D49B1A] cursor-pointer shadow-lg hover:border-[#D49B1A] transition-colors"
+                className="w-full appearance-none bg-white/95 backdrop-blur-xl border border-[#DCE6F7] rounded-full px-4 sm:px-5 py-3.5 sm:py-4 font-bold text-xs text-[#0F2B6B] focus:outline-none focus:border-[#D49B1A] cursor-pointer shadow-lg hover:border-[#D49B1A] transition-colors"
               >
                 <option value="popular" className="bg-white text-[#0F2B6B]">{isRTL ? 'الأكثر طلباً' : 'Most Popular'}</option>
                 <option value="newest" className="bg-white text-[#0F2B6B]">{isRTL ? 'الأحدث إصداراً' : 'Newest'}</option>

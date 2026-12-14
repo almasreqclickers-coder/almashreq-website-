@@ -48,6 +48,10 @@ export function Navbar() {
     return () => document.removeEventListener('click', close);
   }, []);
 
+  useEffect(() => {
+    setIsMobileMenuOpen(false);
+  }, [location]);
+
   return (
     <>
       <motion.nav
@@ -63,13 +67,13 @@ export function Navbar() {
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
         dir={isRTL ? 'rtl' : 'ltr'}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20 gap-3">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-3">
 
             {/* ── Brand Logo ── */}
-            <Link href="/">
+            <Link href="/" className="min-w-0">
               <motion.div
-                className="flex items-center gap-3 cursor-pointer flex-shrink-0"
+                className="flex items-center gap-2 sm:gap-3 cursor-pointer min-w-0"
                 whileHover={{ scale: 1.02 }}
                 data-testid="nav-logo"
               >
@@ -77,18 +81,18 @@ export function Navbar() {
                 <img
                   src="/logo.png?v=5"
                   alt="دار المشرق العربي للنشر والتوزيع"
-                  className="w-11 h-11 rounded-2xl object-cover shadow-md flex-shrink-0 border-2 border-[#D49B1A]/70 bg-[#0B2154]"
+                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-cover shadow-md flex-shrink-0 border-2 border-[#D49B1A]/70 bg-[#0B2154]"
                 />
 
                 {/* Typography */}
-                <div className={`flex flex-col leading-none ${isRTL ? 'text-right' : 'text-left'}`}>
+                <div className={`flex flex-col leading-none min-w-0 ${isRTL ? 'text-right' : 'text-left'}`}>
                   <span
-                    className="font-black text-base sm:text-lg xl:text-xl text-[#0F2B6B] tracking-normal whitespace-nowrap"
+                    className="font-black text-sm min-[400px]:text-base sm:text-lg xl:text-xl text-[#0F2B6B] tracking-normal whitespace-nowrap truncate"
                     style={{ fontFamily: "'Cairo', 'Alexandria', sans-serif" }}
                   >
                     {isRTL ? 'دار المشرق العربي' : 'Dar Al-Mashreq Al-Arabi'}
                   </span>
-                  <span className="font-arabic text-[10px] xl:text-[11px] font-bold text-[#C68E17] tracking-wider mt-1 whitespace-nowrap">
+                  <span className="font-arabic text-[9px] sm:text-[10px] xl:text-[11px] font-bold text-[#C68E17] tracking-wider mt-0.5 sm:mt-1 whitespace-nowrap truncate">
                     {isRTL ? 'للنشر والتوزيع' : 'Publishing & Distribution'}
                   </span>
                 </div>
@@ -123,7 +127,7 @@ export function Navbar() {
             </div>
 
             {/* ── Left Controls (Actions) ── */}
-            <div className="flex items-center gap-2.5 flex-shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
 
               {/* Browse CTA Button */}
               <Link href="/store">
@@ -143,19 +147,19 @@ export function Navbar() {
 
               {/* Shopping Cart Button */}
               <motion.button
-                className="relative w-10 h-10 flex items-center justify-center rounded-full transition-all border border-[#DCE6F7] hover:border-[#D49B1A] bg-[#EFF4FF] text-[#0F2B6B]"
+                className="relative w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full transition-all border border-[#DCE6F7] hover:border-[#D49B1A] bg-[#EFF4FF] text-[#0F2B6B]"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
                 onClick={toggleCart}
                 data-testid="cart-button"
                 aria-label="Shopping Cart"
               >
-                <ShoppingCart size={18} />
+                <ShoppingCart size={17} />
                 {totalItems > 0 && (
                   <motion.span
                     initial={{ scale: 0 }}
                     animate={{ scale: 1 }}
-                    className="absolute -top-1 -right-1 w-5 h-5 text-[10px] font-black rounded-full flex items-center justify-center text-[#0B2154] shadow-sm"
+                    className="absolute -top-1 -right-1 w-4 h-4 sm:w-5 sm:h-5 text-[10px] font-black rounded-full flex items-center justify-center text-[#0B2154] shadow-sm"
                     style={{ backgroundColor: '#F5B841' }}
                   >
                     {totalItems > 9 ? '9+' : totalItems}
@@ -179,10 +183,11 @@ export function Navbar() {
                       e.stopPropagation();
                       setShowUserMenu(!showUserMenu);
                     }}
-                    className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#DCE6F7] bg-[#EFF4FF] text-[#0F2B6B] text-xs font-bold hover:border-[#D49B1A] transition-all"
+                    aria-label={isRTL ? 'حسابي' : 'Account'}
+                    className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 rounded-full border border-[#DCE6F7] bg-[#EFF4FF] text-[#0F2B6B] text-xs font-bold hover:border-[#D49B1A] transition-all"
                   >
-                    <User size={14} className="text-[#C68E17]" />
-                    <span className="max-w-[70px] sm:max-w-[100px] truncate">{profile.full_name || 'حسابي'}</span>
+                    <User size={15} className="text-[#C68E17]" />
+                    <span className="hidden sm:inline max-w-[100px] truncate">{profile.full_name || 'حسابي'}</span>
                     <ChevronDown size={12} className="text-[#526582]" />
                   </button>
 
@@ -192,7 +197,7 @@ export function Navbar() {
                         initial={{ opacity: 0, y: 8, scale: 0.96 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: 8, scale: 0.96 }}
-                        className="absolute left-0 mt-2 w-48 rounded-2xl bg-white border border-[#DCE6F7] shadow-2xl p-2 z-50 text-right font-arabic"
+                        className={`absolute ${isRTL ? 'left-0 text-right' : 'right-0 text-left'} mt-2 w-48 rounded-2xl bg-white border border-[#DCE6F7] shadow-2xl p-2 z-50 font-arabic`}
                       >
                         {isAdmin && (
                           <Link href="/admin">
@@ -227,7 +232,7 @@ export function Navbar() {
                 </div>
               ) : (
                 <Link href="/auth">
-                  <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#D49B1A]/60 bg-white hover:bg-[#EFF4FF] text-xs font-bold text-[#0F2B6B] cursor-pointer font-arabic transition-all shadow-xs whitespace-nowrap">
+                  <span className="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-full border border-[#D49B1A]/60 bg-white hover:bg-[#EFF4FF] text-[11px] sm:text-xs font-bold text-[#0F2B6B] cursor-pointer font-arabic transition-all shadow-xs whitespace-nowrap">
                     <User size={13} className="text-[#C68E17]" />
                     <span>{isRTL ? 'دخول' : 'Sign In'}</span>
                   </span>
@@ -237,10 +242,10 @@ export function Navbar() {
               {/* Mobile Menu Toggle */}
               <button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="lg:hidden p-2 rounded-xl text-[#0F2B6B] hover:bg-[#EFF4FF] transition-colors"
+                className="lg:hidden p-2 rounded-xl text-[#0F2B6B] bg-[#EFF4FF] border border-[#DCE6F7] hover:border-[#D49B1A] transition-colors flex-shrink-0"
                 aria-label="Toggle Menu"
               >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
               </button>
 
             </div>

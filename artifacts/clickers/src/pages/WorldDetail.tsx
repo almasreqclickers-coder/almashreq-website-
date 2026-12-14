@@ -100,7 +100,7 @@ export function WorldDetail() {
                 <span>{isRTL ? 'سلسلة أدبية وفكرية' : 'Literary Collection'}</span>
               </div>
 
-              <h1 className="text-4xl md:text-6xl font-black mb-4 font-arabic leading-tight drop-shadow-md" style={{ color: '#FFFFFF' }}>
+              <h1 className="text-3xl sm:text-4xl md:text-6xl font-black mb-4 font-arabic leading-tight drop-shadow-md" style={{ color: '#FFFFFF' }}>
                 {name}
               </h1>
             </motion.div>
@@ -114,7 +114,7 @@ export function WorldDetail() {
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="rounded-[3rem] p-8 md:p-14 mb-20 backdrop-blur-xl"
+          className="rounded-3xl sm:rounded-[3rem] p-5 sm:p-8 md:p-14 mb-16 sm:mb-20 backdrop-blur-xl"
           style={{
             background: 'rgba(255, 255, 255, 0.96)',
             border: '1px solid #DCE6F7',

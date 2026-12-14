@@ -73,19 +73,19 @@ export function CheckoutPage() {
   ] as const;
 
   return (
-    <div className="min-h-screen pt-32 pb-32 bg-transparent">
+    <div className="min-h-screen pt-24 sm:pt-32 pb-20 sm:pb-32 bg-transparent">
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Progress Steps */}
         {step !== 'confirmation' && (
-          <div className={`flex items-center justify-center gap-4 mb-16 ${isRTL ? 'flex-row-reverse' : ''}`}>
+          <div className={`flex items-center justify-center gap-2.5 sm:gap-4 mb-10 sm:mb-16 ${isRTL ? 'flex-row-reverse' : ''}`}>
             {steps.filter((s) => s.key !== 'confirmation').map((s, i, arr) => {
               const isCurrent = step === s.key;
               const isPassed = steps.findIndex((x) => x.key === step) > i;
               return (
-                <div key={s.key} className={`flex items-center gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
-                  <div className={`flex items-center gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                <div key={s.key} className={`flex items-center gap-2 sm:gap-4 ${isRTL ? 'flex-row-reverse' : ''}`}>
+                  <div className={`flex items-center gap-2 sm:gap-3 ${isRTL ? 'flex-row-reverse' : ''}`}>
                     <div
-                      className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all"
+                      className="w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm transition-all flex-shrink-0"
                       style={{
                         background: isCurrent ? '#0F2B6B' : isPassed ? '#1D4ED8' : '#EFF4FF',
                         color: isCurrent ? '#FFFFFF' : isPassed ? '#FFFFFF' : '#526582',
@@ -95,13 +95,13 @@ export function CheckoutPage() {
                       {isPassed ? '✓' : s.num}
                     </div>
                     <span
-                      className="font-bold text-sm font-arabic"
+                      className="font-bold text-xs sm:text-sm font-arabic whitespace-nowrap"
                       style={{ color: isCurrent ? '#0F2B6B' : '#526582' }}
                     >
                       {s.label}
                     </span>
                   </div>
-                  {i < arr.length - 1 && <div className="h-px w-12" style={{ background: 'rgba(245, 184, 65, 0.3)' }} />}
+                  {i < arr.length - 1 && <div className="h-px w-6 sm:w-12" style={{ background: 'rgba(245, 184, 65, 0.3)' }} />}
                 </div>
               );
             })}
@@ -116,7 +116,7 @@ export function CheckoutPage() {
                 <span className="font-bold uppercase tracking-[0.3em] text-xs font-arabic" style={{ color: '#F5B841' }}>
                   {isRTL ? 'خطوة الشراء' : 'Checkout'}
                 </span>
-                <h1 className="text-4xl font-black mt-2 font-arabic" style={{ color: '#0F2B6B' }}>
+                <h1 className="text-2xl sm:text-4xl font-black mt-2 font-arabic" style={{ color: '#0F2B6B' }}>
                   {isRTL ? 'مراجعة طلبك' : 'Review Your Order'}
                 </h1>
               </div>
@@ -248,7 +248,7 @@ export function CheckoutPage() {
                 <span className="font-bold uppercase tracking-[0.3em] text-xs font-arabic" style={{ color: '#F5B841' }}>
                   {hasPhysicalItems ? (isRTL ? 'بيانات الشحن والدفع' : 'Shipping & Payment') : (isRTL ? 'تفعيل النسخة الإلكترونية والدفع' : 'Digital Fulfillment & Payment')}
                 </span>
-                <h1 className="text-4xl font-black mt-2 font-arabic" style={{ color: '#0F2B6B' }}>
+                <h1 className="text-2xl sm:text-4xl font-black mt-2 font-arabic" style={{ color: '#0F2B6B' }}>
                   {isRTL ? 'إتمام تفاصيل الطلب' : 'Order Details'}
                 </h1>
               </div>
@@ -435,9 +435,9 @@ export function CheckoutPage() {
                               <span className="w-5 h-5 rounded-full flex items-center justify-center text-xs font-black" style={{ background: '#0F2B6B', color: '#FFFFFF' }}>1</span>
                               {isRTL ? 'حوّل المبلغ الإجمالي إلى حساب إنستاباي التالي:' : 'Transfer the total amount to this InstaPay number:'}
                             </p>
-                            <div className={`flex items-center justify-between p-4 rounded-xl ${isRTL ? 'flex-row-reverse' : ''}`} style={{ background: '#EFF4FF', border: '1px solid #DCE6F7' }}>
-                              <div>
-                                <p className="font-mono font-black text-2xl tracking-wider" style={{ color: '#C68E17' }}>{activeNumber}</p>
+                            <div className={`flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl ${isRTL ? 'sm:flex-row-reverse' : ''}`} style={{ background: '#EFF4FF', border: '1px solid #DCE6F7' }}>
+                              <div className="min-w-0">
+                                <p className="font-mono font-black text-xl sm:text-2xl tracking-wider break-all" style={{ color: '#C68E17' }}>{activeNumber}</p>
                                 <p className="text-xs font-arabic font-bold text-[#526582] mt-0.5">{activeLabel}</p>
                               </div>
                               <button
@@ -447,7 +447,7 @@ export function CheckoutPage() {
                                   setCopied(true);
                                   setTimeout(() => setCopied(false), 2000);
                                 }}
-                                className="flex items-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold font-arabic transition-all"
+                                className="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-full text-xs font-bold font-arabic transition-all w-full sm:w-auto flex-shrink-0"
                                 style={{
                                   background: copied ? '#0F2B6B' : '#FFFFFF',
                                   color: copied ? '#FFFFFF' : '#0F2B6B',

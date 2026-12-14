@@ -53,7 +53,7 @@ export default function Blog() {
             </span>
             <div className="h-px w-10" style={{ background: '#F5B841' }} />
           </div>
-          <h1 className="text-5xl md:text-7xl font-black mb-8 font-arabic" style={{ color: '#0F2B6B' }}>
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-black mb-6 sm:mb-8 font-arabic" style={{ color: '#0F2B6B' }}>
             {t.nav.blog}
           </h1>
           <p className="text-lg md:text-xl max-w-2xl mx-auto leading-relaxed font-arabic" style={{ color: '#526582' }}>
@@ -87,11 +87,11 @@ export default function Blog() {
                   />
                   <div className="absolute inset-0 opacity-20 group-hover:opacity-0 transition-opacity duration-700" style={{ background: '#0F2B6B' }} />
                 </div>
-                <div className="p-12 md:p-20 flex flex-col justify-center">
+                <div className="p-6 sm:p-12 md:p-20 flex flex-col justify-center">
                   <span className="font-bold tracking-wider text-xs uppercase mb-6 block font-arabic" style={{ color: '#F5B841' }}>
                     {isRTL ? 'القصة المميزة' : 'Featured Story'}
                   </span>
-                  <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-[1.2] font-arabic group-hover:opacity-80 transition-opacity" style={{ color: '#0F2B6B' }}>
+                  <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-5 sm:mb-8 leading-[1.2] font-arabic group-hover:opacity-80 transition-opacity" style={{ color: '#0F2B6B' }}>
                     {language === 'ar' ? featuredPost.title_ar : featuredPost.title_en}
                   </h2>
                   <p className="text-lg mb-12 line-clamp-3 leading-relaxed font-arabic" style={{ color: '#526582' }}>

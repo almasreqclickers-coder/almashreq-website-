@@ -432,7 +432,7 @@ export function BookDetail() {
                   )}
 
                   {/* Price and Cart Action */}
-                  <div className={`flex flex-wrap items-center gap-6 p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#DCE6F7] shadow-xl mb-10 ${isRTL ? 'flex-row' : ''}`}>
+                  <div className={`flex flex-col sm:flex-row flex-wrap sm:items-center gap-4 sm:gap-6 p-5 sm:p-6 rounded-3xl bg-white/95 backdrop-blur-xl border border-[#DCE6F7] shadow-xl mb-10 ${isRTL ? 'sm:flex-row' : ''}`}>
                     <div>
                       <span className="text-xs text-[#526582] block mb-1">
                         {activeOption.key === 'ebook'
@@ -466,9 +466,9 @@ export function BookDetail() {
                     </div>
 
                     {alreadyOwnsSelectedEbook ? (
-                      <Link href={`/reader/${book.id}`} className="mr-auto">
+                      <Link href={`/reader/${book.id}`} className="w-full sm:w-auto sm:mr-auto">
                         <motion.span
-                          className="inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm bg-gradient-to-r from-[#0F2B6B] to-[#173D8C] text-white hover:from-[#173D8C] hover:to-[#0F2B6B] border border-[#D49B1A]/45 shadow-lg transition-all cursor-pointer"
+                          className="w-full sm:w-auto justify-center inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm bg-gradient-to-r from-[#0F2B6B] to-[#173D8C] text-white hover:from-[#173D8C] hover:to-[#0F2B6B] border border-[#D49B1A]/45 shadow-lg transition-all cursor-pointer"
                           whileHover={{ scale: 1.02, y: -2 }}
                           whileTap={{ scale: 0.98 }}
                         >
@@ -490,7 +490,7 @@ export function BookDetail() {
                           openCart();
                         }}
                         data-testid="add-to-cart-btn"
-                        className="mr-auto inline-flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm bg-gradient-to-r from-[#0F2B6B] to-[#173D8C] text-white hover:from-[#173D8C] hover:to-[#0F2B6B] border border-[#D49B1A]/45 shadow-lg transition-all"
+                        className="w-full sm:w-auto sm:mr-auto justify-center inline-flex items-center gap-3 px-6 sm:px-8 py-3.5 sm:py-4 rounded-full font-bold text-sm bg-gradient-to-r from-[#0F2B6B] to-[#173D8C] text-white hover:from-[#173D8C] hover:to-[#0F2B6B] border border-[#D49B1A]/45 shadow-lg transition-all"
                         whileHover={{ scale: 1.02, y: -2 }}
                         whileTap={{ scale: 0.98 }}
                       >

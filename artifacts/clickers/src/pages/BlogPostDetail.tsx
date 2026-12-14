@@ -69,7 +69,7 @@ export function BlogPostDetail() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-4xl md:text-6xl font-black leading-[1.2] mb-10 font-arabic"
+            className="text-2xl sm:text-4xl md:text-6xl font-black leading-[1.2] mb-6 sm:mb-10 font-arabic"
             style={{ color: '#0F2B6B' }}
           >
             {title}
@@ -171,7 +171,7 @@ export function BlogPostDetail() {
         </div>
 
         {/* Main Text Content */}
-        <div className="flex-1 min-w-0 bg-white/95 backdrop-blur-xl rounded-[2.5rem] p-8 sm:p-12 border border-[#DCE6F7] shadow-xl">
+        <div className="flex-1 min-w-0 bg-white/95 backdrop-blur-xl rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-12 border border-[#DCE6F7] shadow-xl">
           <div
             className={`
               prose prose-slate max-w-none text-lg md:text-xl leading-[2]

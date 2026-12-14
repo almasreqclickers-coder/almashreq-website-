@@ -35,7 +35,7 @@ export function AboutPage() {
               initial={{ opacity: 0, y: 25 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.1 }}
-              className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#0F2B6B] leading-tight mb-6"
+              className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-[#0F2B6B] leading-tight mb-6"
             >
               {isRTL ? (
                 <>
@@ -65,7 +65,7 @@ export function AboutPage() {
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mb-24 bg-white/95 backdrop-blur-xl rounded-[2.5rem] p-8 sm:p-14 border border-[#DCE6F7] shadow-[0_20px_50px_-15px_rgba(15,43,107,0.12)] relative overflow-hidden"
+            className="mb-16 sm:mb-24 bg-white/95 backdrop-blur-xl rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-14 border border-[#DCE6F7] shadow-[0_20px_50px_-15px_rgba(15,43,107,0.12)] relative overflow-hidden"
           >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
               
@@ -177,7 +177,7 @@ export function AboutPage() {
 
           {/* ─── CONTACT SECTION (#contact) ────────────────────────────── */}
           <div id="contact" className="scroll-mt-32">
-            <div className="bg-white/95 backdrop-blur-xl rounded-[2.5rem] p-8 sm:p-14 border border-[#DCE6F7] shadow-[0_20px_50px_-15px_rgba(15,43,107,0.12)]">
+            <div className="bg-white/95 backdrop-blur-xl rounded-3xl sm:rounded-[2.5rem] p-5 sm:p-14 border border-[#DCE6F7] shadow-[0_20px_50px_-15px_rgba(15,43,107,0.12)]">
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
                 
                 {/* Contact Info */}

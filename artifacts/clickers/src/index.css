@@ -145,19 +145,30 @@
   }
 
   body {
+    position: relative;
+    background-color: #F8FAFF;
+    color: #1E293B;
+    font-family: var(--app-font-arabic);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  /* Viewport-locked backdrop avoids mobile background-attachment: fixed zoom/jank */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
     background-color: #F8FAFF;
     background-image:
       linear-gradient(180deg, rgba(255, 255, 255, 0.86) 0%, rgba(245, 248, 255, 0.90) 50%, rgba(238, 244, 255, 0.93) 100%),
       url('/كتاب%20العوالم%20السحرية%20المتلألئة.png');
     background-size: cover;
     background-position: center center;
-    background-attachment: fixed;
     background-repeat: no-repeat;
-    color: #1E293B;
-    font-family: var(--app-font-arabic);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
+    transform: translateZ(0);
   }
 
   ::selection {

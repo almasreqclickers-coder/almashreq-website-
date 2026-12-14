@@ -26,22 +26,22 @@ export function Footer() {
         style={{ background: '#1D4ED8' }}
       />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12 font-arabic">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 mb-14">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-10 sm:pb-12 font-arabic">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 sm:gap-10 mb-10 sm:mb-14">
 
           {/* ── Brand Col (5 cols) ── */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               {/* Logo */}
               <Link href="/">
-                <div className="flex items-center gap-3.5 mb-5 cursor-pointer w-fit group">
+                <div className="flex items-center gap-3 sm:gap-3.5 mb-5 cursor-pointer w-fit group">
                   <img
                     src="/logo.png?v=5"
                     alt="دار المشرق العربي للنشر والتوزيع"
-                    className="w-12 h-12 rounded-2xl object-cover shadow-lg group-hover:scale-105 transition-transform duration-300 border-2 border-[#F5B841]/80 bg-[#0B2154]"
+                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-cover shadow-lg group-hover:scale-105 transition-transform duration-300 border-2 border-[#F5B841]/80 bg-[#0B2154]"
                   />
                   <div className="flex flex-col">
-                    <span className="font-arabic font-black text-2xl text-white leading-none whitespace-nowrap">
+                    <span className="font-arabic font-black text-xl sm:text-2xl text-white leading-none whitespace-nowrap">
                       دار المشرق العربي
                     </span>
                     <span className="font-arabic text-xs font-bold text-[#F5B841] tracking-widest mt-1.5">
