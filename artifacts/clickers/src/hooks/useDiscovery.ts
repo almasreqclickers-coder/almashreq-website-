@@ -37,8 +37,14 @@ export function useDiscovery() {
       const savedViews = localStorage.getItem(STORAGE_KEYS.RECENT_VIEWS);
       const savedSearches = localStorage.getItem(STORAGE_KEYS.RECENT_SEARCHES);
       
-      if (savedViews) setRecentViews(JSON.parse(savedViews));
-      if (savedSearches) setRecentSearches(JSON.parse(savedSearches));
+      if (savedViews) {
+        const parsed = JSON.parse(savedViews);
+        if (Array.isArray(parsed)) setRecentViews(parsed.filter((v) => v && v.id));
+      }
+      if (savedSearches) {
+        const parsedSearches = JSON.parse(savedSearches);
+        if (Array.isArray(parsedSearches)) setRecentSearches(parsedSearches.filter((q) => typeof q === 'string'));
+      }
     } catch (e) {
       console.warn('Failed to read discovery data from localStorage:', e);
     }
@@ -47,9 +53,10 @@ export function useDiscovery() {
   const trackView = useCallback((book: any) => {
     if (!book || !book.id) return;
     const cleanBook = sanitizeBook(book);
+    if (!cleanBook) return;
 
     setRecentViews((prev) => {
-      const filtered = prev.filter(b => b.id !== book.id);
+      const filtered = prev.filter(b => b && b.id !== book.id);
       const updated = [cleanBook, ...filtered].slice(0, MAX_ITEMS);
       try {
         localStorage.setItem(STORAGE_KEYS.RECENT_VIEWS, JSON.stringify(updated));

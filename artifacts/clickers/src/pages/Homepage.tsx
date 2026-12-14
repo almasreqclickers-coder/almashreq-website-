@@ -462,7 +462,7 @@ function AuthorsSection() {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3.5 sm:gap-6">
           {authors.length > 0 ? (
             authors.map((author, idx) => {
-              const name = language === 'ar' ? author.name_ar : author.name_en;
+              const name = (language === 'ar' ? (author.name_ar || author.name_en) : (author.name_en || author.name_ar)) || (isRTL ? 'مؤلف' : 'Author');
               return (
                 <Link key={author.id} href={`/authors/${author.id}`}>
                   <motion.div
@@ -479,7 +479,7 @@ function AuthorsSection() {
                         />
                       ) : (
                         <div className="w-full h-full rounded-full flex items-center justify-center font-bold text-xl text-[#0F2B6B] bg-[#EFF4FF]">
-                          {name[0] || 'أ'}
+                          {(name || 'أ').charAt(0)}
                         </div>
                       )}
                     </div>

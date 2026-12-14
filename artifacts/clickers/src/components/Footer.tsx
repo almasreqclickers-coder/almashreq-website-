@@ -1,6 +1,5 @@
 import { Link } from 'wouter';
 import { motion } from 'framer-motion';
-import { FaInstagram, FaFacebookF } from 'react-icons/fa';
 import { Phone, ArrowRight, ArrowLeft } from 'lucide-react';
 import { useLanguage } from '@/i18n/LanguageContext';
 
@@ -60,43 +59,13 @@ export function Footer() {
               {/* Contact Phone */}
               <div className="space-y-3 text-sm text-[#D8E2F5]">
                 <a
-                  href="tel:01062260194"
+                  href="tel:01152210099"
                   className="inline-flex items-center gap-3 px-4 py-2.5 rounded-full bg-white/10 border border-[#F5B841]/50 text-white hover:border-[#F5B841] hover:text-[#FFD97D] transition-all shadow-xs"
                 >
                   <Phone size={16} className="text-[#F5B841] flex-shrink-0" />
-                  <span className="font-bold tracking-wider" dir="ltr">01062260194</span>
+                  <span className="font-bold tracking-wider" dir="ltr">01152210099</span>
                 </a>
               </div>
-            </div>
-
-            {/* Official Social Links (Facebook & Instagram Only) */}
-            <div className="flex items-center gap-3 mt-6">
-              <span className="text-xs text-[#D8E2F5] font-bold">
-                {isRTL ? 'تابعنا على:' : 'Follow us:'}
-              </span>
-              <motion.a
-                href="https://www.facebook.com/share/1KdVJ4noLx/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-300 border border-[#F5B841]/45 bg-white/10 text-[#F5B841] hover:text-white hover:border-[#FFD97D] hover:bg-white/20"
-                whileHover={{ y: -3, scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                aria-label="Facebook"
-              >
-                <FaFacebookF size={16} />
-              </motion.a>
-
-              <motion.a
-                href="https://www.instagram.com/dare_lrehab?vrfl=c3lwZnA3YmFwOW1u"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-10 h-10 flex items-center justify-center rounded-xl transition-all duration-300 border border-[#F5B841]/45 bg-white/10 text-[#F5B841] hover:text-white hover:border-[#FFD97D] hover:bg-white/20"
-                whileHover={{ y: -3, scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                aria-label="Instagram"
-              >
-                <FaInstagram size={17} />
-              </motion.a>
             </div>
           </div>
 

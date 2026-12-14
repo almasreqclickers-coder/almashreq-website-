@@ -206,8 +206,8 @@ export function AboutPage() {
                       <div className="w-9 h-9 rounded-full bg-[#EFF4FF] flex items-center justify-center text-[#D49B1A] border border-[#DCE6F7]">
                         <Phone size={16} />
                       </div>
-                      <a href="tel:01062260194" className="hover:text-[#C68E17] transition-colors font-bold tracking-wider" dir="ltr">
-                        01062260194
+                      <a href="tel:01152210099" className="hover:text-[#C68E17] transition-colors font-bold tracking-wider" dir="ltr">
+                        01152210099
                       </a>
                     </div>
 

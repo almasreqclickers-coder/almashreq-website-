@@ -94,7 +94,7 @@ export function AuthorDetail() {
     );
   }
 
-  const name = language === 'ar' ? author.name_ar : author.name_en;
+  const name = (language === 'ar' ? (author.name_ar || author.name_en) : (author.name_en || author.name_ar)) || (isRTL ? 'مؤلف' : 'Author');
   const bio = language === 'ar' ? author.bio_ar : author.bio_en;
 
   const handleRate = async (value: number) => {
@@ -135,7 +135,7 @@ export function AuthorDetail() {
                   <img src={author.photo_url} alt={name} className="w-full h-full object-cover rounded-full" />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-4xl font-bold text-[#0F2B6B]">
-                    {name[0] || 'أ'}
+                    {(name || 'أ').charAt(0)}
                   </div>
                 )}
               </div>

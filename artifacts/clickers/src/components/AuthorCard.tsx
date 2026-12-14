@@ -10,8 +10,11 @@ interface AuthorCardProps {
 
 export function AuthorCard({ author, index = 0 }: AuthorCardProps) {
   const { isRTL, language } = useLanguage();
-  const name = language === 'ar' ? (author.name_ar || author.nameAr) : (author.name_en || author.nameEn);
-  const bio = language === 'ar' ? (author.bio_ar || author.bioAr) : (author.bio_en || author.bioEn);
+  const name = language === 'ar'
+    ? (author?.name_ar || author?.nameAr || author?.name_en || 'مؤلف')
+    : (author?.name_en || author?.nameEn || author?.name_ar || 'Author');
+  const bio = language === 'ar' ? (author?.bio_ar || author?.bioAr) : (author?.bio_en || author?.bioEn);
+  const genresList = Array.isArray(author?.genres) && author.genres.length > 0 ? author.genres : ['أدب', 'رواية'];
 
   return (
     <motion.div
@@ -43,7 +46,7 @@ export function AuthorCard({ author, index = 0 }: AuthorCardProps) {
               </h3>
               <p className="text-[#526582] text-xs">{author.nationality || (isRTL ? 'مؤلف وأديب' : 'Author')}</p>
               <div className={`flex items-center gap-1.5 mt-2 ${isRTL ? 'justify-start' : ''}`}>
-                {(author.genres || ['أدب', 'رواية']).slice(0, 2).map((g: string) => (
+                {genresList.slice(0, 2).map((g: string) => (
                   <span key={g} className="px-2.5 py-0.5 bg-[#EFF4FF] text-[#0F2B6B] border border-[#DCE6F7] text-[10px] font-bold rounded-full">
                     {g}
                   </span>

@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { SlidersHorizontal, Search, BookOpen, RotateCcw } from 'lucide-react';
 import { BookCard } from '@/components/BookCard';
@@ -37,12 +37,17 @@ export function Store() {
     Horror: language === 'ar' ? 'الرعب' : 'Horror',
   };
 
+  useEffect(() => {
+    if (search.trim().length >= 3) {
+      trackSearch(search);
+    }
+  }, [search, trackSearch]);
+
   const filteredBooks = useMemo(() => {
     let result = [...(books || [])];
 
     if (search.trim()) {
       result = searchResults;
-      trackSearch(search);
     }
 
     if (selectedGenre !== 'all') {
