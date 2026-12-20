@@ -3,6 +3,7 @@ import { Download, FileSpreadsheet, BookOpen, Users, ShoppingBag, BarChart3 } fr
 import * as XLSX from 'xlsx';
 import { AdminLayout, AdminPageHeader } from '@/components/admin/AdminLayout';
 import { useBooks, useAuthors, useAllOrders, useAnalytics } from '@/services/supabase.hooks';
+import { getCategoryLabel } from '@/lib/categories';
 import { format } from 'date-fns';
 
 type ExportType = 'books' | 'authors' | 'orders' | 'sales';
@@ -53,8 +54,8 @@ export function AdminExports() {
         const rows = (books ?? []).map((b) => ({
           'معرّف الكتاب (ID)': b.id,
           'العنوان بالعربية': b.title_ar,
-          'العنوان بالإنجليزية': b.title_en,
-          'التصنيف الأدبي': b.genre,
+          'العنوان بالإنجليزية': b.title_en || '',
+          'التصنيف الأدبي': getCategoryLabel(b.genre, b.genre_ar, 'ar'),
           'نوع الإصدار': b.format,
           'السعر الحالي (ج.م)': b.price,
           'السعر الأصلي (ج.م)': b.original_price || '',
@@ -87,7 +88,7 @@ export function AdminExports() {
         const rows = (orders ?? []).map((o) => {
           const typedOrder = o as Record<string, unknown> & { 
             profiles?: { email: string; full_name?: string; phone?: string };
-            order_items?: { books?: { title_en: string; title_ar: string }; quantity: number }[];
+            order_items?: { books?: { title_en: string | null; title_ar: string }; quantity: number }[];
             transaction_id?: string;
             shipping_address?: string;
             notes?: string;

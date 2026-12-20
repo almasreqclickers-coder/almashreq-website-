@@ -79,7 +79,7 @@ export function useAdminOrderNotifications(
           if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
             new Notification('🛒 طلب جديد وارد في المتجر!', {
               body: `${PM_LABEL[order.payment_method] ?? order.payment_method} — ${Number(order.total_amount).toFixed(2)} ج.م`,
-              icon: '/favicon.ico',
+              icon: '/favicon.ico?v=6',
             });
           }
         }

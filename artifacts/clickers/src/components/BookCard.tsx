@@ -4,6 +4,7 @@ import { Star, Eye, BookOpen, Tablet } from 'lucide-react';
 import { useQueryClient } from '@tanstack/react-query';
 import { useLanguage } from '@/i18n/LanguageContext';
 import { supabase } from '@/lib/supabase';
+import { getCategoryLabel } from '@/lib/categories';
 
 interface BookCardProps {
   book: Record<string, any>;
@@ -30,7 +31,11 @@ export function BookCard({ book, variant = 'default' }: BookCardProps) {
     });
   };
 
-  const title = language === 'ar' ? (book.title_ar || book.titleAr) : (book.title_en || book.titleEn);
+  const rawTitleAr = book.title_ar || book.titleAr || '';
+  const rawTitleEn = book.title_en || book.titleEn || '';
+  const title = language === 'ar'
+    ? (rawTitleAr || rawTitleEn)
+    : (rawTitleEn || rawTitleAr);
 
   const authorData = Array.isArray(book.authors) ? book.authors[0] : book.authors;
   let authorName = authorData ? (language === 'ar' ? authorData.name_ar : authorData.name_en) : null;
@@ -130,7 +135,7 @@ export function BookCard({ book, variant = 'default' }: BookCardProps) {
                 <span className="font-bold text-[#C68E17] text-[11px]">{book.rating || '5.0'}</span>
               </div>
               <span className="text-[11px] font-semibold text-[#526582]">
-                {book.genre_ar || book.genre || (isRTL ? 'أدب' : 'Literature')}
+                {getCategoryLabel(book.genre, book.genre_ar, language)}
               </span>
             </div>
           </div>

@@ -22,7 +22,7 @@ export type BlogPost = Database['public']['Tables']['blog_posts']['Row'] & {
   authors?: { name_ar: string; name_en: string; photo_url: string | null } | null;
 };
 export type OrderItem = Database['public']['Tables']['order_items']['Row'] & {
-  books?: { title_ar: string; title_en: string; cover_url: string | null } | null;
+  books?: { title_ar: string; title_en: string | null; cover_url: string | null } | null;
 };
 export type Order = Database['public']['Tables']['orders']['Row'] & {
   profiles?: { email: string; full_name: string | null } | null;
@@ -388,11 +388,26 @@ export function useUpsertBook() {
       if (!cleanBook.world_id) delete cleanBook.world_id;
       if (!cleanBook.cover_url) delete cleanBook.cover_url;
 
-      const { data, error } = await supabase
+      const trimmedTitleEn = typeof cleanBook.title_en === 'string' ? cleanBook.title_en.trim() : '';
+      cleanBook.title_en = trimmedTitleEn || null;
+
+      let { data, error } = await supabase
         .from('books')
         .upsert(cleanBook as any)
         .select()
         .single();
+
+      // Graceful fallback if live DB column still enforces NOT NULL prior to SQL migration
+      if (error && (error as any).code === '23502' && cleanBook.title_en === null) {
+        const retry = await supabase
+          .from('books')
+          .upsert({ ...cleanBook, title_en: '' } as any)
+          .select()
+          .single();
+        data = retry.data;
+        error = retry.error;
+      }
+
       if (error) throw error;
       return data;
     },

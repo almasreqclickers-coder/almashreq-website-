@@ -77,7 +77,7 @@ create table if not exists public.worlds (
 create table if not exists public.books (
   id uuid primary key default uuid_generate_v4(),
   title_ar text not null,
-  title_en text not null,
+  title_en text,
   author_id uuid references public.authors(id) on delete set null,
   world_id uuid references public.worlds(id) on delete set null,
   cover_url text,
@@ -107,7 +107,7 @@ create table if not exists public.books (
 create table if not exists public.blog_posts (
   id uuid primary key default uuid_generate_v4(),
   title_ar text not null,
-  title_en text not null,
+  title_en text,
   excerpt_ar text,
   excerpt_en text,
   content_ar text,

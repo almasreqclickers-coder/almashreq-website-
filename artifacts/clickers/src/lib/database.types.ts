@@ -133,7 +133,7 @@ export interface Database {
           status: string;
           tags: string[] | null;
           title_ar: string;
-          title_en: string;
+          title_en: string | null;
           trailer_url: string | null;
           world_id: string | null;
         };
@@ -165,7 +165,7 @@ export interface Database {
           status?: string;
           tags?: string[] | null;
           title_ar: string;
-          title_en: string;
+          title_en?: string | null;
           trailer_url?: string | null;
           world_id?: string | null;
         };
@@ -197,7 +197,7 @@ export interface Database {
           status?: string;
           tags?: string[] | null;
           title_ar?: string;
-          title_en?: string;
+          title_en?: string | null;
           trailer_url?: string | null;
           world_id?: string | null;
         };

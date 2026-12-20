@@ -15,6 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { sanitizeHTML } from '@/lib/sanitize';
 import { SEO } from '@/components/SEO';
 import { useDiscovery } from '@/hooks/useDiscovery';
+import { getCategoryLabel } from '@/lib/categories';
 
 // Extract YouTube ID Utility
 function getYouTubeID(url: string) {
@@ -116,7 +117,9 @@ export function BookDetail() {
     );
   }
 
-  const title = language === 'ar' ? book.title_ar : book.title_en;
+  const title = language === 'ar'
+    ? (book.title_ar || book.title_en || '')
+    : (book.title_en || book.title_ar || '');
   const authorRecord = Array.isArray(book.authors) ? book.authors[0] : book.authors;
   const authorName = authorRecord ? (language === 'ar' ? authorRecord.name_ar : authorRecord.name_en) : (isRTL ? 'دار المشرق العربي' : 'Dar Al-Mashreq Al-Arabi');
   const description = language === 'ar' ? book.description_ar : book.description_en;
@@ -189,7 +192,7 @@ export function BookDetail() {
         title={`${title} — دار المشرق العربي للنشر والتوزيع`}
         description={language === 'ar'
           ? (book.description_ar?.slice(0, 160) || book.title_ar)
-          : (book.description_en?.slice(0, 160) || book.title_en)}
+          : (book.description_en?.slice(0, 160) || book.description_ar?.slice(0, 160) || title)}
         image={book.cover_url || undefined}
         type="book"
       />
@@ -264,7 +267,7 @@ export function BookDetail() {
             {/* Genre & Discount Badges */}
             <div className={`flex items-center gap-2 mb-4 ${isRTL ? 'justify-start' : ''}`}>
               <span className="px-3.5 py-1 rounded-full bg-[#EFF4FF] text-[#0F2B6B] text-xs font-bold border border-[#DCE6F7]">
-                {language === 'ar' ? (book.genre_ar || book.genre) : book.genre}
+                {getCategoryLabel(book.genre, book.genre_ar, language)}
               </span>
               {discount && (
                 <span className="px-3 py-1 rounded-full bg-[#DC2626] text-white text-xs font-bold">

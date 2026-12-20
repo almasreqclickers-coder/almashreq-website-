@@ -18,6 +18,7 @@ import {
 import { useLanguage } from '@/i18n/LanguageContext';
 import { useBooks, useAuthors } from '@/services/supabase.hooks';
 import { SEO } from '@/components/SEO';
+import { BOOK_CATEGORIES, getCategoryLabel } from '@/lib/categories';
 
 // ─── 1. HERO SECTION ──────────────────────────────────────────────────────────
 function HeroSection() {
@@ -73,7 +74,7 @@ function HeroSection() {
           </h1>
 
           {/* Refined Gold Divider & Sub-Label */}
-          <div className="flex items-center justify-center gap-2.5 sm:gap-3 mb-3.5 sm:mb-5">
+          <div className="flex items-center justify-center gap-2.5 sm:gap-3 mb-4 sm:mb-5">
             <span className="h-[1.5px] w-8 sm:w-14 bg-gradient-to-l from-[#F5B841] to-transparent" />
             <span className="text-[11px] sm:text-sm font-extrabold tracking-[0.2em] sm:tracking-[0.22em] text-[#FFE48F] font-arabic uppercase">
               {isRTL ? 'للنشر والتوزيع' : 'Publishing & Distribution'}
@@ -81,8 +82,24 @@ function HeroSection() {
             <span className="h-[1.5px] w-8 sm:w-14 bg-gradient-to-r from-[#F5B841] to-transparent" />
           </div>
 
+          {/* Official Brand Slogan */}
+          <div
+            dir="rtl"
+            className="w-full max-w-2xl mb-4 sm:mb-5 rounded-2xl sm:rounded-3xl bg-[#091B48]/72 backdrop-blur-md border border-[#F5B841]/55 px-4 py-3.5 sm:px-8 sm:py-5 shadow-[0_14px_38px_rgba(7,20,56,0.55)] text-center"
+          >
+            <p className="text-base sm:text-2xl font-black text-[#FFE48F] font-arabic leading-snug mb-1.5">
+              كل عمر وله كتابه..
+            </p>
+            <p className="text-sm sm:text-lg font-extrabold text-white font-arabic leading-relaxed mb-1.5">
+              طفولة حالمة، شباب مغامر، وعقل ناضج.
+            </p>
+            <p className="text-xs sm:text-base font-semibold text-white/95 font-arabic leading-relaxed">
+              في كل مرحلة من مراحل العمر، ستجد بين صفحاتنا كتابًا يشبهك، ويلامس شغفك، ويناسب عالمك.
+            </p>
+          </div>
+
           <p
-            className="text-sm sm:text-xl font-arabic text-white/95 max-w-2xl leading-relaxed mb-6 sm:mb-9 font-semibold px-1"
+            className="text-xs sm:text-lg font-arabic text-white/90 max-w-2xl leading-relaxed mb-6 sm:mb-8 font-semibold px-1"
             style={{ textShadow: '0 3px 18px rgba(7, 20, 56, 0.9)' }}
           >
             {isRTL
@@ -274,7 +291,9 @@ function LatestPublicationsSection() {
         >
           {books.length > 0 ? (
             books.map((book, idx) => {
-              const title = language === 'ar' ? book.title_ar : book.title_en;
+              const title = language === 'ar'
+                ? (book.title_ar || book.title_en || '')
+                : (book.title_en || book.title_ar || '');
               const author = (book as any).authors
                 ? (language === 'ar' ? (book as any).authors.name_ar : (book as any).authors.name_en)
                 : '';
@@ -312,7 +331,7 @@ function LatestPublicationsSection() {
 
                       {/* Genre Tag */}
                       <span className="text-[11px] font-bold text-[#C68E17] uppercase tracking-wider block mb-1">
-                        {book.genre_ar || book.genre || 'أدب'}
+                        {getCategoryLabel(book.genre, book.genre_ar, language)}
                       </span>
 
                       {/* Title */}
@@ -359,34 +378,16 @@ function LatestPublicationsSection() {
 
 // ─── 4. PUBLISHING CATEGORIES ────────────────────────────────────────────────
 function PublishingCategoriesSection() {
-  const { isRTL } = useLanguage();
+  const { isRTL, language } = useLanguage();
 
-  const categories = [
-    {
-      title: isRTL ? 'الروايات والقصص الأدبية' : 'Literary Fiction & Novels',
-      desc: isRTL ? 'سرد رفيع ينبض بالعمق الإنساني والخيال الخلاب.' : 'Profound narratives resonating with human depth and imagination.',
-      icon: '📖',
-      genre: 'Literary',
-    },
-    {
-      title: isRTL ? 'الفكر والفلسفة' : 'Thought & Philosophy',
-      desc: isRTL ? 'مؤلفات تتناول الأسئلة الكبرى وتثري العقل العربي.' : 'Works engaging with life’s major intellectual enquiries.',
-      icon: '🏛️',
-      genre: 'Historical',
-    },
-    {
-      title: isRTL ? 'التاريخ والتراث' : 'History & Heritage',
-      desc: isRTL ? 'إضاءات موثقة على محطات التاريخ والذاكرة الحضارية.' : 'Documented insights across historical eras and cultural memory.',
-      icon: '📜',
-      genre: 'Historical',
-    },
-    {
-      title: isRTL ? 'الشعر والدراسات النقدية' : 'Poetry & Critical Studies',
-      desc: isRTL ? 'أرقى القصائد والدراسات اللغوية والأدبية المتخصصة.' : 'Exquisite verses and specialized critical literary analyses.',
-      icon: '✒️',
-      genre: 'Literary',
-    },
-  ];
+  const categories = BOOK_CATEGORIES.slice(0, 8).map((cat) => ({
+    title: language === 'ar' ? cat.labelAr : cat.labelEn,
+    desc: language === 'ar'
+      ? (cat.descAr || 'مختارات متميزة من إصدارات دار المشرق العربي.')
+      : (cat.descEn || 'Curated works from Dar Al-Mashreq Al-Arabi.'),
+    icon: cat.icon || '📚',
+    genre: cat.key,
+  }));
 
   return (
     <section className="py-14 sm:py-20 bg-[#EFF4FF]/75 backdrop-blur-lg border-t border-[#DCE6F7]">

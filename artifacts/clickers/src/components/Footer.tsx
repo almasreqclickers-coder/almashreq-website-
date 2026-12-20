@@ -35,9 +35,9 @@ export function Footer() {
               <Link href="/">
                 <div className="flex items-center gap-3 sm:gap-3.5 mb-5 cursor-pointer w-fit group">
                   <img
-                    src="/logo.png?v=5"
+                    src="/logo.png?v=6"
                     alt="دار المشرق العربي للنشر والتوزيع"
-                    className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl object-cover shadow-lg group-hover:scale-105 transition-transform duration-300 border-2 border-[#F5B841]/80 bg-[#0B2154]"
+                    className="w-14 h-10 sm:w-16 sm:h-12 rounded-2xl object-contain shadow-lg group-hover:scale-105 transition-transform duration-300 border-2 border-[#F5B841]/80 bg-white p-0.5"
                   />
                   <div className="flex flex-col">
                     <span className="font-arabic font-black text-xl sm:text-2xl text-white leading-none whitespace-nowrap">

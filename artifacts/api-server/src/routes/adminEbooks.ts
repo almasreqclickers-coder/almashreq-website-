@@ -71,7 +71,7 @@ router.get("/analytics", async (_req: Request, res: Response) => {
       {
         bookId: string;
         title_ar: string;
-        title_en: string;
+        title_en: string | null;
         cover_url: string | null;
         purchases: number;
         revenue: number;
@@ -91,7 +91,7 @@ router.get("/analytics", async (_req: Request, res: Response) => {
         statsByBook[bookId] = {
           bookId,
           title_ar: b?.title_ar || "كتاب",
-          title_en: b?.title_en || "Book",
+          title_en: b?.title_en || b?.title_ar || "Book",
           cover_url: b?.cover_url || null,
           purchases: 0,
           revenue: 0,

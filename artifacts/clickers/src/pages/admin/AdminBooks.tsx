@@ -9,9 +9,7 @@ import { useToast } from '@/hooks/use-toast';
 import { ebookApi } from '@/services/ebook.api';
 import { ImageUpload } from '@/components/ImageUpload';
 import { UploadResult } from '@/services/upload';
-
-const GENRES = ['Fantasy', 'Sci-Fi', 'Historical', 'Horror', 'Romance', 'Adventure', 'Literary', 'Mystery', 'General'];
-const GENRES_AR = ['الخيال', 'الخيال العلمي', 'التاريخي', 'الرعب', 'الرومانسية', 'المغامرة', 'الأدبي', 'الغموض', 'عام'];
+import { BOOK_CATEGORIES, findCategory, getCategoryLabel, matchesCategory } from '@/lib/categories';
 
 function BookFormModal({ book, onClose }: { book?: Record<string, unknown> | null; onClose: () => void }) {
   const { data: authors } = useAuthors();
@@ -24,15 +22,18 @@ function BookFormModal({ book, onClose }: { book?: Record<string, unknown> | nul
   const openEditorAfterSaveRef = useRef<boolean>(false);
   const wasAlreadyEbook = Boolean(book?.ebook_available);
   const [form, setForm] = useState<Record<string, unknown>>({
-    title_ar: '', title_en: '', author_id: '', world_id: '', cover_url: '',
+    title_ar: '', author_id: '', world_id: '', cover_url: '',
     image_public_id: '', image_storage_type: 'local',
     description_ar: '', description_en: '', price: 0, original_price: '',
     physical_available: true, ebook_available: false, ebook_price: '', bundle_price: '', ebook_status: 'draft',
-    genre: 'Fantasy', genre_ar: 'الخيال', format: 'both', language: 'ar',
+    format: 'both', language: 'ar',
     pages: 0, published_date: '', is_featured: false, is_new: false,
     status: 'published', tags: [], trailer_url: '',
     ...(book ?? {}),
-    author_name_input: book ? (book as any).authors?.name_en || (book as any).authors?.[0]?.name_en || '' : '',
+    title_en: (book?.title_en as string) || '',
+    genre: findCategory(book?.genre as string)?.key || (book?.genre as string) || BOOK_CATEGORIES[0].key,
+    genre_ar: findCategory(book?.genre as string)?.labelAr || (book?.genre_ar as string) || BOOK_CATEGORIES[0].labelAr,
+    author_name_input: book ? (book as any).authors?.name_en || (book as any).authors?.name_ar || (book as any).authors?.[0]?.name_en || (book as any).authors?.[0]?.name_ar || '' : '',
   });
 
   const set = (k: string, v: unknown) => setForm((p) => ({ ...p, [k]: v }));
@@ -61,6 +62,15 @@ function BookFormModal({ book, onClose }: { book?: Record<string, unknown> | nul
     delete payload.image_public_id;
     delete payload.image_storage_type;
     delete payload.trailer_url; // Not in PostgreSQL table schema
+
+    const trimmedTitleAr = typeof payload.title_ar === 'string' ? payload.title_ar.trim() : '';
+    if (!trimmedTitleAr) {
+      toast({ title: 'عنوان الكتاب باللغة العربية مطلوب', variant: 'destructive' });
+      return;
+    }
+    payload.title_ar = trimmedTitleAr;
+    const trimmedTitleEn = typeof payload.title_en === 'string' ? payload.title_en.trim() : '';
+    payload.title_en = trimmedTitleEn || null;
 
     if (!payload.author_id) delete payload.author_id;
     if (!payload.world_id) delete payload.world_id;
@@ -150,7 +160,7 @@ function BookFormModal({ book, onClose }: { book?: Record<string, unknown> | nul
         <form onSubmit={handleSubmit} className="p-6 md:p-8 grid grid-cols-1 md:grid-cols-2 gap-6">
           {[
             { label: 'عنوان الكتاب (باللغة العربية) *', key: 'title_ar', required: true, placeholder: 'مثال: في ممر الفئران' },
-            { label: 'عنوان الكتاب (باللغة الإنجليزية) *', key: 'title_en', required: true, placeholder: 'e.g. In the Corridor' },
+            { label: 'عنوان الكتاب (باللغة الإنجليزية) — اختياري', key: 'title_en', required: false, placeholder: 'e.g. In the Corridor (Optional)' },
             { label: 'سعر البيع (ج.م) *', key: 'price', type: 'number', required: true },
             { label: 'السعر الأصلي قبل الخصم (ج.م)', key: 'original_price', type: 'number' },
             { label: 'عدد الصفحات', key: 'pages', type: 'number' },
@@ -221,12 +231,25 @@ function BookFormModal({ book, onClose }: { book?: Record<string, unknown> | nul
 
           <div>
             <label className="block text-xs font-bold uppercase tracking-wider text-amber-400 mb-2">التصنيف الأدبي</label>
-            <select value={(form.genre as string)} onChange={(e) => {
-              const idx = GENRES.indexOf(e.target.value);
-              set('genre', e.target.value);
-              set('genre_ar', GENRES_AR[idx]);
-            }} className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all text-sm font-medium">
-              {GENRES.map((g, idx) => <option key={g} value={g} className="bg-slate-900 text-white">{GENRES_AR[idx]} ({g})</option>)}
+            <select
+              value={(form.genre as string)}
+              onChange={(e) => {
+                const matched = findCategory(e.target.value);
+                set('genre', matched ? matched.key : e.target.value);
+                set('genre_ar', matched ? matched.labelAr : e.target.value);
+              }}
+              className="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-amber-500/50 focus:border-amber-500 transition-all text-sm font-medium"
+            >
+              {BOOK_CATEGORIES.map((cat) => (
+                <option key={cat.key} value={cat.key} className="bg-slate-900 text-white">
+                  {cat.labelAr} ({cat.labelEn})
+                </option>
+              ))}
+              {Boolean(form.genre) && !findCategory(form.genre as string) && (
+                <option value={form.genre as string} className="bg-slate-900 text-white">
+                  {(form.genre_ar as string) || (form.genre as string)}
+                </option>
+              )}
             </select>
           </div>
 
@@ -400,14 +423,21 @@ function BookFormModal({ book, onClose }: { book?: Record<string, unknown> | nul
 
 export function AdminBooks() {
   const [search, setSearch] = useState('');
+  const [genreFilter, setGenreFilter] = useState<string>('all');
   const [editingBook, setEditingBook] = useState<Record<string, unknown> | null | undefined>(undefined);
   const { data: books, isLoading } = useBooks({ status: undefined });
   const deleteBook = useDeleteBook();
   const { isRTL } = useLanguage();
 
-  const filtered = books?.filter((b) =>
-    b.title_ar.includes(search) || b.title_en.toLowerCase().includes(search.toLowerCase())
-  ) ?? [];
+  const filtered = books?.filter((b) => {
+    const q = search.trim().toLowerCase();
+    const matchesSearch = !q ||
+      b.title_ar.toLowerCase().includes(q) ||
+      (b.title_en || '').toLowerCase().includes(q) ||
+      (b.genre_ar || '').toLowerCase().includes(q);
+    const matchesCat = matchesCategory(b, genreFilter);
+    return matchesSearch && matchesCat;
+  }) ?? [];
 
   return (
     <AdminLayout>
@@ -425,16 +455,30 @@ export function AdminBooks() {
         }
       />
 
-      {/* Search */}
-      <div className="relative mb-6 max-w-sm">
-        <Search size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-primary/30" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="ابحث عن كتاب بالاسم..."
-          className="w-full pr-12 pl-4 py-3 bg-card/70 backdrop-blur-xl border-card-border/50 shadow-2xl border border-border rounded-2xl font-bold text-primary placeholder:text-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-arabic text-right"
-        />
+      {/* Search & Category Filter */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="relative flex-1 max-w-sm">
+          <Search size={18} className="absolute right-4 top-1/2 -translate-y-1/2 text-primary/30" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="ابحث عن كتاب بالاسم..."
+            className="w-full pr-12 pl-4 py-3 bg-card/70 backdrop-blur-xl border-card-border/50 shadow-2xl border border-border rounded-2xl font-bold text-primary placeholder:text-primary/20 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all font-arabic text-right"
+          />
+        </div>
+        <select
+          value={genreFilter}
+          onChange={(e) => setGenreFilter(e.target.value)}
+          className="px-4 py-3 bg-card/70 backdrop-blur-xl border border-border rounded-2xl font-bold text-sm text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 font-arabic"
+        >
+          <option value="all">جميع التصنيفات ({books?.length ?? 0})</option>
+          {BOOK_CATEGORIES.map((cat) => (
+            <option key={cat.key} value={cat.key}>
+              {cat.labelAr}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Table */}
@@ -468,7 +512,9 @@ export function AdminBooks() {
                 </td>
                 <td className="px-6 py-4 max-w-[200px]">
                   <p className="font-bold text-primary text-sm truncate">{book.title_ar}</p>
-                  <p className="text-primary/40 text-xs truncate font-mono">{book.title_en}</p>
+                  {book.title_en && (
+                    <p className="text-primary/40 text-xs truncate font-mono">{book.title_en}</p>
+                  )}
                   <div className="flex items-center gap-1.5 mt-1">
                     {book.is_featured && (
                       <span className="flex items-center gap-1 text-[11px] font-bold text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded-md">
@@ -489,7 +535,7 @@ export function AdminBooks() {
                 </td>
                 <td className="px-6 py-4">
                   <span className="px-3 py-1 bg-primary/5 text-primary font-bold text-xs rounded-lg">
-                    {book.genre_ar || book.genre}
+                    {getCategoryLabel(book.genre, book.genre_ar, isRTL ? 'ar' : 'en')}
                   </span>
                 </td>
                 <td className="px-6 py-4">

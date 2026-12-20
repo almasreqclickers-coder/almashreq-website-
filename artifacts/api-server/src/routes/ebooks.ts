@@ -27,7 +27,7 @@ function buildWatermarkInfo(user: NonNullable<Request["authUser"]>, book: any) {
     emailMasked: maskCustomerEmail(user.email),
     displayName: user.fullName || maskCustomerEmail(user.email),
     bookTitleAr: book.title_ar,
-    bookTitleEn: book.title_en,
+    bookTitleEn: book.title_en || '',
     issuedAt: new Date().toISOString(),
   };
 }

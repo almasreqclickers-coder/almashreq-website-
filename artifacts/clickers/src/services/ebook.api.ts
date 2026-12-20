@@ -90,7 +90,7 @@ export interface LibraryBookItem {
   book: {
     id: string;
     title_ar: string;
-    title_en: string;
+    title_en: string | null;
     cover_url: string | null;
     language: string;
     genre: string;

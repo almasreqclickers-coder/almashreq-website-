@@ -565,7 +565,9 @@ export function ReaderPage() {
     );
   }
 
-  const bookTitle = language === 'ar' ? book?.title_ar : book?.title_en;
+  const bookTitle = language === 'ar'
+    ? (book?.title_ar || book?.title_en || '')
+    : (book?.title_en || book?.title_ar || '');
 
   const watermarkOffsets = [
     { x: '8%', y: '18%' },

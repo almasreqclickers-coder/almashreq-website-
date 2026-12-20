@@ -1,5 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useSearch } from 'wouter';
 import { SlidersHorizontal, Search, BookOpen, RotateCcw } from 'lucide-react';
 import { BookCard } from '@/components/BookCard';
 import { SectionHeader } from '@/components/SectionHeader';
@@ -7,16 +8,20 @@ import { useLanguage } from '@/i18n/LanguageContext';
 import { useBooks } from '@/services/supabase.hooks';
 import { useSmartSearch } from '@/hooks/useSmartSearch';
 import { useDiscovery } from '@/hooks/useDiscovery';
+import { BOOK_CATEGORIES, findCategory, getCategoryLabel, matchesCategory, type GenreFilter } from '@/lib/categories';
 
 type SortOption = 'newest' | 'popular' | 'priceAsc' | 'priceDesc';
-type GenreFilter = 'all' | 'Fantasy' | 'Sci-Fi' | 'Historical' | 'Horror' | 'Romance' | 'Adventure' | 'Literary' | 'Mystery';
 type FormatFilter = 'all' | 'digital' | 'physical';
 
 export function Store() {
   const { t, isRTL, language } = useLanguage();
+  const searchString = useSearch();
   const { data: books, isLoading } = useBooks({ status: undefined });
   const [search, setSearch] = useState('');
-  const [selectedGenre, setSelectedGenre] = useState<GenreFilter>('all');
+  const [selectedGenre, setSelectedGenre] = useState<GenreFilter>(() => {
+    const param = new URLSearchParams(searchString).get('genre');
+    return param ? (findCategory(param)?.key || param) : 'all';
+  });
   const [selectedFormat, setSelectedFormat] = useState<FormatFilter>('all');
   const [sortBy, setSortBy] = useState<SortOption>('popular');
   const [showFilters, setShowFilters] = useState(false);
@@ -24,18 +29,36 @@ export function Store() {
   const { results: searchResults } = useSmartSearch(search);
   const { trackSearch } = useDiscovery();
 
-  const genres: GenreFilter[] = ['all', 'Literary', 'Historical', 'Fantasy', 'Sci-Fi', 'Romance', 'Adventure', 'Mystery'];
-  const genreLabels: Record<GenreFilter, string> = {
-    all: language === 'ar' ? 'جميع الإصدارات' : 'All Titles',
-    Literary: language === 'ar' ? 'الروايات والأدب' : 'Literary Fiction',
-    Historical: language === 'ar' ? 'التاريخ والتراث' : 'History & Heritage',
-    Fantasy: language === 'ar' ? 'الفانتازيا والخيال' : 'Fantasy',
-    'Sci-Fi': language === 'ar' ? 'الخيال العلمي' : 'Sci-Fi',
-    Romance: language === 'ar' ? 'الأدب الوجداني' : 'Romance',
-    Adventure: language === 'ar' ? 'المغامرة' : 'Adventure',
-    Mystery: language === 'ar' ? 'الغموض والإثارة' : 'Mystery',
-    Horror: language === 'ar' ? 'الرعب' : 'Horror',
-  };
+  useEffect(() => {
+    const param = new URLSearchParams(searchString).get('genre');
+    if (param) {
+      setSelectedGenre(findCategory(param)?.key || param);
+    }
+  }, [searchString]);
+
+  // Combine canonical categories with any extra dynamic categories from DB books without duplicates
+  const categoryOptions = useMemo(() => {
+    const list: { key: string; label: string }[] = BOOK_CATEGORIES.map((cat) => ({
+      key: cat.key,
+      label: language === 'ar' ? cat.labelAr : cat.labelEn,
+    }));
+
+    for (const b of books || []) {
+      const raw = (b.genre || b.genre_ar || '').trim();
+      if (!raw) continue;
+      if (!findCategory(raw) && !list.some((item) => item.key.toLowerCase() === raw.toLowerCase())) {
+        list.push({
+          key: raw,
+          label: getCategoryLabel(b.genre, b.genre_ar, language),
+        });
+      }
+    }
+
+    return [
+      { key: 'all', label: language === 'ar' ? 'جميع الإصدارات' : 'All Titles' },
+      ...list,
+    ];
+  }, [books, language]);
 
   useEffect(() => {
     if (search.trim().length >= 3) {
@@ -51,7 +74,7 @@ export function Store() {
     }
 
     if (selectedGenre !== 'all') {
-      result = result.filter((b) => b.genre === selectedGenre);
+      result = result.filter((b) => matchesCategory(b, selectedGenre));
     }
 
     if (selectedFormat !== 'all') {
@@ -167,17 +190,17 @@ export function Store() {
                     {isRTL ? 'تصنيف النشر' : 'Genre Categories'}
                   </h4>
                   <div className="flex flex-wrap gap-2">
-                    {genres.map((g) => (
+                    {categoryOptions.map((cat) => (
                       <button
-                        key={g}
-                        onClick={() => setSelectedGenre(g)}
+                        key={cat.key}
+                        onClick={() => setSelectedGenre(cat.key)}
                         className={`px-4 py-2 rounded-full text-xs font-bold transition-all ${
-                          selectedGenre === g 
+                          selectedGenre === cat.key 
                             ? 'bg-[#0F2B6B] text-white shadow-sm' 
                             : 'bg-[#EFF4FF] text-[#0F2B6B] hover:border-[#D49B1A] border border-[#DCE6F7]'
                         }`}
                       >
-                        {genreLabels[g]}
+                        {cat.label}
                       </button>
                     ))}
                   </div>

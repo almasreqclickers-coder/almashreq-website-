@@ -9,6 +9,7 @@ import { useQuery } from '@tanstack/react-query';
 import { AdminLayout, AdminPageHeader, StatCard } from '@/components/admin/AdminLayout';
 import { useAnalytics, useBooks } from '@/services/supabase.hooks';
 import { ebookApi } from '@/services/ebook.api';
+import { getCategoryLabel } from '@/lib/categories';
 
 const GENRE_COLORS = ['#8B1D3D', '#C9A84C', '#B5896B', '#6B4C3B', '#D4A574', '#8B3A3A', '#4A7C59', '#2C5F8A'];
 
@@ -30,7 +31,8 @@ export function AdminAnalytics() {
 
   // Genre distribution from books
   const genreMap = (books ?? []).reduce((acc: Record<string, number>, b) => {
-    acc[b.genre] = (acc[b.genre] || 0) + 1;
+    const label = getCategoryLabel(b.genre, b.genre_ar, 'ar');
+    acc[label] = (acc[label] || 0) + 1;
     return acc;
   }, {});
   const genreData = Object.entries(genreMap).map(([name, value]) => ({ name, value }));
@@ -156,8 +158,10 @@ export function AdminAnalytics() {
                       <img src={(book as { cover_url: string }).cover_url} alt="" className="w-8 h-12 object-cover rounded-lg shadow-sm" />
                     )}
                     <div>
-                      <p className="font-bold text-primary text-sm font-arabic" dir="rtl">{(book as { title_ar: string }).title_ar || (book as { title_en: string }).title_en}</p>
-                      <p className="text-primary/40 text-xs font-medium">{(book as { title_en: string }).title_en}</p>
+                      <p className="font-bold text-primary text-sm font-arabic" dir="rtl">{(book as { title_ar: string }).title_ar || (book as { title_en?: string | null }).title_en}</p>
+                      {(book as { title_en?: string | null }).title_en && (
+                        <p className="text-primary/40 text-xs font-medium">{(book as { title_en: string }).title_en}</p>
+                      )}
                     </div>
                   </div>
                 </td>

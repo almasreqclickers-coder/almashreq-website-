@@ -116,7 +116,7 @@ export function MyOrdersPage() {
               {orders.map((order, i) => {
                 const status = STATUS_CONFIG[order.status as keyof typeof STATUS_CONFIG] || STATUS_CONFIG.pending;
                 const StatusIcon = status.icon;
-                const orderItems = (order as Record<string, unknown> & { order_items?: Array<{ books?: { title_ar: string; title_en: string; cover_url?: string }; quantity: number; unit_price: number }> }).order_items ?? [];
+                const orderItems = (order as Record<string, unknown> & { order_items?: Array<{ books?: { title_ar: string; title_en: string | null; cover_url?: string }; quantity: number; unit_price: number }> }).order_items ?? [];
 
                 return (
                   <motion.div
@@ -160,7 +160,9 @@ export function MyOrdersPage() {
                             )}
                             <div className={`flex-1 ${isRTL ? 'text-right' : ''}`}>
                               <p className="font-bold text-sm font-arabic" style={{ color: '#0F2B6B' }}>
-                                {isRTL ? item.books?.title_ar : item.books?.title_en}
+                                {isRTL
+                                  ? (item.books?.title_ar || item.books?.title_en || '')
+                                  : (item.books?.title_en || item.books?.title_ar || '')}
                               </p>
                               <p className="text-xs font-arabic mt-0.5" style={{ color: '#526582' }}>
                                 {item.quantity} × {(item.unit_price).toFixed(2)} {t.common.currency}

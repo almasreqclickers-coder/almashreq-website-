@@ -52,9 +52,9 @@ function AdminSidebar({
       {/* Header */}
       <div className="px-4 py-5 border-b border-white/5 flex items-center gap-3">
         <img
-          src="/logo.png?v=5"
+          src="/logo.png?v=6"
           alt="دار المشرق العربي"
-          className="w-9 h-9 flex-shrink-0 rounded-xl object-cover shadow-lg border border-amber-400/50 p-0.5 bg-[#0F2B6B]"
+          className="w-10 h-8 flex-shrink-0 rounded-xl object-contain shadow-lg border border-amber-400/50 p-0.5 bg-white"
         />
         {!collapsed && (
           <motion.div
@@ -230,12 +230,12 @@ export function AdminLayout({ children }: { children: ReactNode }) {
         <header className="px-6 py-4 border-b border-white/10 bg-[#161b22]/95 backdrop-blur-xl flex items-center justify-between gap-4 sticky top-0 z-30 shadow-lg">
           <div className="flex items-center gap-3">
             <img
-              src="/logo.png"
-              alt="دار الرحاب"
-              className="w-8 h-8 rounded-lg object-cover border border-amber-600/40"
+              src="/logo.png?v=6"
+              alt="دار المشرق العربي"
+              className="w-10 h-8 rounded-lg object-contain border border-amber-600/40 bg-white p-0.5"
             />
             <div>
-              <h2 className="text-white font-bold text-sm font-arabic leading-tight">لوحة إدارة دار الرحاب</h2>
+              <h2 className="text-white font-bold text-sm font-arabic leading-tight">لوحة إدارة دار المشرق العربي</h2>
               <p className="text-slate-400 text-[10px] uppercase tracking-wider font-arabic">
                 {isRTL ? 'مركز التحكم' : 'Control Center'}
               </p>

@@ -79,9 +79,9 @@ export function Navbar() {
               >
                 {/* Emblem */}
                 <img
-                  src="/logo.png?v=5"
+                  src="/logo.png?v=6"
                   alt="دار المشرق العربي للنشر والتوزيع"
-                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl object-cover shadow-md flex-shrink-0 border-2 border-[#D49B1A]/70 bg-[#0B2154]"
+                  className="w-12 h-9 sm:w-14 sm:h-11 rounded-xl sm:rounded-2xl object-contain shadow-md flex-shrink-0 border-2 border-[#D49B1A]/70 bg-white p-0.5"
                 />
 
                 {/* Typography */}

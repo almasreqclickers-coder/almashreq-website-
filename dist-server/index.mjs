@@ -120232,7 +120232,7 @@ var worlds = pgTable("worlds", {
 var books = pgTable("books", {
   id: uuid3("id").primaryKey().defaultRandom(),
   titleAr: text("title_ar").notNull(),
-  titleEn: text("title_en").notNull(),
+  titleEn: text("title_en"),
   authorId: uuid3("author_id").references(() => authors.id, { onDelete: "set null" }),
   worldId: uuid3("world_id").references(() => worlds.id, { onDelete: "set null" }),
   coverUrl: text("cover_url"),
@@ -120712,7 +120712,7 @@ function buildWatermarkInfo(user, book) {
     emailMasked: maskCustomerEmail(user.email),
     displayName: user.fullName || maskCustomerEmail(user.email),
     bookTitleAr: book.title_ar,
-    bookTitleEn: book.title_en,
+    bookTitleEn: book.title_en || "",
     issuedAt: (/* @__PURE__ */ new Date()).toISOString()
   };
 }
@@ -121028,7 +121028,7 @@ router5.get("/analytics", async (_req, res) => {
         statsByBook[bookId] = {
           bookId,
           title_ar: b?.title_ar || "\u0643\u062A\u0627\u0628",
-          title_en: b?.title_en || "Book",
+          title_en: b?.title_en || b?.title_ar || "Book",
           cover_url: b?.cover_url || null,
           purchases: 0,
           revenue: 0,

@@ -27,7 +27,7 @@ export function MyLibraryPage() {
     if (search.trim()) {
       const q = search.trim().toLowerCase();
       list = list.filter((it) => {
-        const title = `${it.book.title_ar} ${it.book.title_en}`.toLowerCase();
+        const title = `${it.book.title_ar || ''} ${it.book.title_en || ''}`.toLowerCase();
         const author = `${it.book.authors?.name_ar || ''} ${it.book.authors?.name_en || ''}`.toLowerCase();
         return title.includes(q) || author.includes(q);
       });
@@ -53,8 +53,12 @@ export function MyLibraryPage() {
       if (sortBy === 'recent_purchased') {
         return new Date(b.purchasedAt).getTime() - new Date(a.purchasedAt).getTime();
       }
-      const titleA = language === 'ar' ? a.book.title_ar : a.book.title_en;
-      const titleB = language === 'ar' ? b.book.title_ar : b.book.title_en;
+      const titleA = language === 'ar'
+        ? (a.book.title_ar || a.book.title_en || '')
+        : (a.book.title_en || a.book.title_ar || '');
+      const titleB = language === 'ar'
+        ? (b.book.title_ar || b.book.title_en || '')
+        : (b.book.title_en || b.book.title_ar || '');
       return titleA.localeCompare(titleB);
     });
 
@@ -190,7 +194,9 @@ export function MyLibraryPage() {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredItems.map((item, idx) => {
-              const title = language === 'ar' ? item.book.title_ar : item.book.title_en;
+              const title = language === 'ar'
+                ? (item.book.title_ar || item.book.title_en || '')
+                : (item.book.title_en || item.book.title_ar || '');
               const authorName = item.book.authors
                 ? (language === 'ar' ? item.book.authors.name_ar : item.book.authors.name_en)
                 : (isRTL ? 'دار المشرق العربي' : 'Dar Al-Mashreq Al-Arabi');

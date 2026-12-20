@@ -15,7 +15,7 @@ function sanitizeBook(book: any) {
   return {
     id: book.id,
     title_ar: book.title_ar,
-    title_en: book.title_en,
+    title_en: book.title_en || null,
     cover_url: book.cover_url,
     price: book.price,
     author: book.author || book.authors?.name_ar || book.authors?.name_en || '',

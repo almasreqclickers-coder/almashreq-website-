@@ -56,7 +56,7 @@ export const worlds = pgTable("worlds", {
 export const books = pgTable("books", {
   id: uuid("id").primaryKey().defaultRandom(),
   titleAr: text("title_ar").notNull(),
-  titleEn: text("title_en").notNull(),
+  titleEn: text("title_en"),
   authorId: uuid("author_id").references(() => authors.id, { onDelete: "set null" }),
   worldId: uuid("world_id").references(() => worlds.id, { onDelete: "set null" }),
   coverUrl: text("cover_url"),

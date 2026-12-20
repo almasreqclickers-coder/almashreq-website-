@@ -22,9 +22,10 @@ export function useSmartSearch(query: string) {
       keys: [
         { name: 'title_ar', weight: 0.7 },
         { name: 'title_en', weight: 0.7 },
-        { name: 'author_name_ar', weight: 0.3 },
-        { name: 'author_name_en', weight: 0.3 },
-        { name: 'genre', weight: 0.2 }
+        { name: 'authors.name_ar', weight: 0.3 },
+        { name: 'authors.name_en', weight: 0.3 },
+        { name: 'genre', weight: 0.2 },
+        { name: 'genre_ar', weight: 0.3 }
       ],
       threshold: 0.3, // "Fuzzy" enough to handle typos
       includeScore: true
